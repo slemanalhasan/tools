@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F172A" />
+  <title>الحسن ميرولا أورنج للاتصالات والصيانة | حمص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --brand-dark: #0F172A;
+      --brand-orange: #F97316;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow-x: hidden;
+      user-select: none;
+    }
+    input, textarea, select, pre {
+      user-select: text;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #F97316; }
+
+    .product-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .shake-error { animation: shakeError 0.38s ease-in-out; }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    .badge-pulse { animation: softPulse 2.4s infinite; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receiptModal, #receiptModal * { visibility: visible; }
+      #receiptModal { position: fixed; inset: 0; background: white !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي التنبيهي -->
+  <div class="bg-slate-950 text-slate-300 text-xs py-2 px-4 border-b border-slate-800">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-orange-500 badge-pulse"></span>
+        <span id="domTopAnnouncement">توصيل مجاني داخل مدينة حمص لطلبات الشاشات والبطاريات • جملة ومفرق</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="exchangeRateIndicator" class="text-slate-400 hidden sm:inline">سعر الصرف: 1$ = 13,500 ل.س</span>
+        <a id="domTopPhone" href="tel:0954322605" class="text-orange-400 hover:text-orange-300 font-bold" dir="ltr">0954322605</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- الهيدر الرئيسي -->
+  <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <!-- الشعار والاسم -->
+        <a href="#" class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-orange-500/25 shrink-0">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="6" y="2" width="12" height="20" rx="2.5" stroke-width="2.2" />
+              <path d="M10 6h4" stroke-width="2" stroke-linecap="round" />
+              <circle cx="12" cy="18" r="1" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-black tracking-tight text-white leading-tight">
+              الحسن <span class="text-orange-500">ميرولا أورنج</span>
+            </h1>
+            <p id="domStoreSubtitle" class="text-[11px] text-slate-400 font-semibold">للاتصالات والصيانة وقطع التبديل • حمص</p>
+          </div>
+        </a>
+
+        <!-- شريط البحث الفوري -->
+        <div class="order-3 md:order-2 w-full md:flex-1 md:max-w-md">
+          <div class="relative">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="ابحث بالموديل أو القطعة (Smart 8, Note 10 Pro, Poco M3, مجهر...)"
+              class="w-full bg-slate-800/90 text-white placeholder-slate-400 text-xs sm:text-sm rounded-xl py-2.5 pr-10 pl-4 border border-slate-700 focus:outline-none focus:border-orange-500 transition"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" stroke-width="2" />
+              <path d="m21 21-4.3-4.3" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="order-2 md:order-3 flex items-center gap-2">
+          <button
+            id="currencyToggleBtn"
+            onclick="toggleCurrency()"
+            title="تبديل العملة بين الدولار والليرة السورية"
+            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs flex items-center gap-1 transition cursor-pointer">
+            <span class="font-bold text-orange-400">$ USD</span>
+          </button>
+
+          <button
+            onclick="openAdminGate()"
+            title="لوحة التحكم المحمية بكلمة سر"
+            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" stroke-width="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2" />
+            </svg>
+            <span>لوحة التحكم</span>
+          </button>
+
+          <button
+            onclick="openCart()"
+            class="relative px-3.5 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-orange-500/25 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" stroke-width="2" />
+              <line x1="3" y1="6" x2="21" y2="6" stroke-width="2" />
+              <path d="M16 10a4 4 0 0 1-8 0" stroke-width="2" />
+            </svg>
+            <span>السلة</span>
+            <span id="cartCountBadge" class="hidden bg-slate-950 text-orange-400 text-[11px] font-black px-1.5 py-0.2 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم التعريفي -->
+  <section class="bg-gradient-to-bl from-slate-900 via-slate-900 to-slate-800 text-white border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 py-8 sm:py-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/30 text-orange-400 text-xs font-bold mb-4">
+            <span>الموزع المعتمد لشاشات STC وبطاريات ميرولا أورنج في حمص</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-black leading-tight mb-3">
+            كل ما يحتاجه فني الصيانة والمستخدم من <span class="text-orange-500">شاشات أصلية</span> و<span class="text-orange-400">بطاريات مكفولة</span>
+          </h2>
+          <p id="domHeroSubtitle" class="text-xs sm:text-base text-slate-300 leading-relaxed mb-6 max-w-2xl">
+            تشكيلة متكاملة من شاشات STC (مع حامل شاشة أو بدون) لأجهزة Infinix, Tecno, Samsung, Honor, Huawei, Xiaomi, Oppo, Realme, Vivo, Itel، بالإضافة إلى بطاريات ميرولا أورنج بكفالة سنة كاملة ومعدات الصيانة الاحترافية.
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="#catalogSection" class="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition">
+              تصفح الكتالوج والأسعار
+            </a>
+            <a href="https://wa.me/963954322605" target="_blank" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm flex items-center gap-2 transition">
+              <span>تواصل واتساب مباشر</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
+            <div class="w-9 h-9 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center mb-2 font-black">STC</div>
+            <h3 class="font-bold text-sm text-white mb-1">كفالة شاشات شاملة</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">فحص قبل التركيب، كفالة تاتش بعد التركيب، كفالة كسر أسبوع، وتبديل 3 أشهر بنظام الباركود.</p>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-2 font-black">1Y</div>
+            <h3 class="font-bold text-sm text-white mb-1">بطاريات ميرولا أورنج</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">سعة حقيقية مع كفالة استبدال لمدة سنة كاملة ضد أي خلل مصنعي أو هبوط مفاجئ.</p>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
+            <div class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center mb-2 font-black">حمص</div>
+            <h3 class="font-bold text-sm text-white mb-1">توصيل مجاني وسريع</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">توصيل مجاني لجميع أحياء حمص وورشات الصيانة من فرعنا في شارع الحضارة / شارع العشاق.</p>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-2 font-black">9X</div>
+            <h3 class="font-bold text-sm text-white mb-1">معدات صيانة احترافية</h3>
+            <p class="text-xs text-slate-400 leading-relaxed">مكبر BEST 9X المدمج، أفوميترات، محطات هواء حار، وفلكس لحام أصلي للفنيين.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- المحتوى الرئيسي والكتالوج -->
+  <main id="catalogSection" class="flex-1 max-w-7xl w-full mx-auto px-4 py-7">
+    <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-cat-btn="all" onclick="selectCategory('all')" class="px-4 py-2 rounded-xl text-sm font-bold bg-orange-500 text-white shadow-md shadow-orange-500/20 whitespace-nowrap transition">
+          جميع المنتجات
+        </button>
+        <button data-cat-btn="screens" onclick="selectCategory('screens')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-orange-400 whitespace-nowrap transition">
+          شاشات الجوالات (STC)
+        </button>
+        <button data-cat-btn="batteries" onclick="selectCategory('batteries')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-orange-400 whitespace-nowrap transition">
+          بطاريات ميرولا أورنج
+        </button>
+        <button data-cat-btn="tools" onclick="selectCategory('tools')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-orange-400 whitespace-nowrap transition">
+          معدات الصيانة
+        </button>
+        <button data-cat-btn="accessories" onclick="selectCategory('accessories')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-orange-400 whitespace-nowrap transition">
+          سماعات وإكسسوارات
+        </button>
+      </div>
+
+      <span id="productsCount" class="text-xs font-bold text-slate-500"></span>
+    </div>
+
+    <div id="brandFilterContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-4"></div>
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <h3 class="text-base font-black text-white mb-2">الحسن <span class="text-orange-500">ميرولا أورنج</span> للاتصالات والصيانة</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            بيع جملة ومفرق لشاشات الجوالات (STC)، بطاريات ميرولا أورنج المكفولة، وجميع معدات ولوازم صيانة الهواتف الذكية في حمص.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white mb-2">موقع المحل في حمص</h4>
+          <p class="text-xs text-slate-300 leading-relaxed flex items-start gap-2">
+            <svg class="w-4 h-4 text-orange-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke-width="2"/><circle cx="12" cy="10" r="3" stroke-width="2"/></svg>
+            <span id="domStoreAddress">حمص - شارع الحضارة، دخلة شارع العشاق، مقابل معجنات الأمير وكفتريا غوستو</span>
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-sm font-bold text-white mb-2">أرقام الطلبات والاستفسار</h4>
+          <div class="space-y-1.5 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400">واتساب ومبيعات:</span>
+              <a id="domPhonePrimary" href="https://wa.me/963954322605" target="_blank" class="text-orange-400 font-bold hover:underline" dir="ltr">0954322605</a>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400">خط الصيانة والطلبات:</span>
+              <a id="domPhoneSecondary" href="tel:0931627153" class="text-white font-bold hover:underline" dir="ltr">0931627153</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800/80 mt-6 pt-5 text-center text-xs text-slate-500">
+        جميع الحقوق محفوظة © 2026 الحسن ميرولا أورنج للاتصالات والصيانة - حمص
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة سلة المشتريات -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 flex justify-end">
+    <div onclick="closeCart()" class="fixed inset-0 bg-slate-950/70"></div>
+    <div class="relative z-10 w-full max-w-md bg-white h-full shadow-2xl flex flex-col justify-between overflow-y-auto">
+      <div class="p-4 bg-slate-900 text-white flex items-center justify-between sticky top-0 z-10">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-orange-500"></span>
+          <h3 class="font-bold text-base">سلة الطلبات والفاتورة</h3>
+        </div>
+        <button onclick="closeCart()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+      </div>
+
+      <div class="p-4 space-y-4 flex-1">
+        <div id="cartItemsContainer" class="space-y-2.5"></div>
+
+        <div class="border-t border-slate-200 pt-4 space-y-3">
+          <h4 class="text-xs font-extrabold text-slate-800">بيانات التوصيل (توصيل مجاني داخل حمص)</h4>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="btnOrderRetail" onclick="setOrderType('retail')" class="py-2 px-3 rounded-lg text-xs font-bold bg-slate-900 text-white">طلب مفرق</button>
+            <button type="button" id="btnOrderWholesale" onclick="setOrderType('wholesale')" class="py-2 px-3 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">جملة (محلات وفنيين)</button>
+          </div>
+
+          <input id="customerNameInput" type="text" placeholder="اسم الزبون أو اسم محل الصيانة" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500" />
+          <input id="customerPhoneInput" type="tel" placeholder="رقم الموبايل للتواصل (مثال: 09xxxxxxxx)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500" />
+          <input id="customerAddressInput" type="text" value="حمص - شارع الحضارة" placeholder="العنوان التفصيلي في حمص" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500" />
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="setNeighborhood('شارع الحضارة')" class="text-[11px] px-2 py-1 rounded bg-slate-100 hover:bg-orange-100 text-slate-700">شارع الحضارة</button>
+            <button type="button" onclick="setNeighborhood('شارع العشاق')" class="text-[11px] px-2 py-1 rounded bg-slate-100 hover:bg-orange-100 text-slate-700">شارع العشاق</button>
+            <button type="button" onclick="setNeighborhood('الإنشاءات')" class="text-[11px] px-2 py-1 rounded bg-slate-100 hover:bg-orange-100 text-slate-700">الإنشاءات</button>
+            <button type="button" onclick="setNeighborhood('الوعر')" class="text-[11px] px-2 py-1 rounded bg-slate-100 hover:bg-orange-100 text-slate-700">الوعر</button>
+            <button type="button" onclick="setNeighborhood('الدبلان والحميدية')" class="text-[11px] px-2 py-1 rounded bg-slate-100 hover:bg-orange-100 text-slate-700">الدبلان</button>
+            <button type="button" onclick="setNeighborhood('عكرمة والزهراء')" class="text-[11px] px-2 py-1 rounded bg-slate-100 hover:bg-orange-100 text-slate-700">عكرمة / الزهراء</button>
+          </div>
+
+          <textarea id="customerNotesInput" rows="2" placeholder="ملاحظات إضافية (اختياري)..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+      </div>
+
+      <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3 sticky bottom-0">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span>التوصيل داخل حمص:</span>
+          <span class="font-bold text-emerald-600">مجاني 100%</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-bold text-slate-800">الإجمالي النهائي:</span>
+          <span id="cartSubtotal" class="text-xl font-black text-slate-900">$0</span>
+        </div>
+
+        <button onclick="checkoutWhatsApp()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition cursor-pointer">
+          <span>إرسال الفاتورة عبر واتساب</span>
+        </button>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="showDirectReceipt()" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition cursor-pointer">معاينة / نسخ الإيصال</button>
+          <button onclick="clearCart()" class="py-2.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 font-bold text-xs transition cursor-pointer">إفراغ السلة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة معاينة الإيصال -->
+  <div id="receiptModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeReceiptModal()" class="fixed inset-0 bg-slate-950/75"></div>
+    <div class="relative z-10 bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-black text-base text-slate-900">إيصال الطلب - الحسن ميرولا أورنج</h3>
+        <button onclick="closeReceiptModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <pre id="receiptContent" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs font-sans whitespace-pre-wrap leading-relaxed text-slate-800 max-h-80 overflow-y-auto mb-4"></pre>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="copyReceiptText()" class="py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs">نسخ نص الفاتورة</button>
+        <button onclick="window.print()" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">طباعة الإيصال</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل الدخول بكلمة سر للوحة التحكم -->
+  <div id="adminLoginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div onclick="closeAdminLoginModal()" class="fixed inset-0 bg-slate-950/80"></div>
+    <div id="adminLoginBox" class="relative z-10 bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" stroke-width="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-black text-base text-slate-900">دخول الإدارة</h3>
+            <p class="text-[11px] text-slate-500">لوحة تحكم الحسن ميرولا أورنج</p>
+          </div>
+        </div>
+        <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">أدخل كلمة السر:</label>
+          <div class="relative">
+            <input id="adminLoginPassword" type="password" required placeholder="••••" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-300 focus:outline-none focus:border-orange-500" />
+            <button type="button" onclick="toggleLoginPassVisibility()" class="absolute left-3 top-2.5 text-xs text-slate-400 hover:text-slate-700 font-bold">إظهار</button>
+          </div>
+          <p id="adminLoginError" class="hidden text-xs font-bold text-rose-600 mt-1.5">كلمة السر غير صحيحة، حاول مرة أخرى.</p>
+          <p class="text-[11px] text-slate-400 mt-2">كلمة السر الافتراضية: <span class="font-mono font-bold text-slate-600">1234</span> (يمكنك تغييرها من الداخل)</p>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-sm transition shadow-md cursor-pointer">
+          فتح لوحة التحكم
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة لوحة التحكم الكاملة -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeAdminModal()" class="fixed inset-0 bg-slate-950/80"></div>
+    <div class="relative z-10 bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+        <div>
+          <h3 class="font-black text-base sm:text-lg text-slate-900">لوحة تحكم المتجر والتطبيق</h3>
+          <p class="text-[11px] text-slate-500">تعديل المنتجات، الأسعار، بيانات المحل، وكلمة السر</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">قفل / خروج</button>
+          <button onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-3 border-b border-slate-100">
+        <button id="tabBtn-products" onclick="switchAdminTab('products')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-500 text-white">المنتجات والأسعار</button>
+        <button id="tabBtn-add" onclick="switchAdminTab('add')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">+ إضافة / تعديل منتج</button>
+        <button id="tabBtn-settings" onclick="switchAdminTab('settings')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">إعدادات المحل والصرف</button>
+        <button id="tabBtn-security" onclick="switchAdminTab('security')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">تغيير كلمة السر</button>
+      </div>
+
+      <div class="overflow-y-auto flex-1 pr-1">
+        <!-- تبويب إدارة المنتجات -->
+        <div id="tabPanel-products" class="space-y-3">
+          <div class="flex items-center gap-2">
+            <input id="adminProductSearch" oninput="renderAdminProductsList()" type="text" placeholder="بحث سريع داخل المنتجات لتعديل السعر أو الحذف..." class="flex-1 px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-orange-500" />
+            <button onclick="cancelEditProduct(); switchAdminTab('add')" class="px-3.5 py-2 rounded-xl bg-orange-500 text-white text-xs font-bold whitespace-nowrap">+ منتج جديد</button>
+          </div>
+          <div id="adminProductsList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <!-- تبويب إضافة أو تعديل منتج -->
+        <div id="tabPanel-add" class="hidden">
+          <form id="addProductForm" class="space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="formProductHeading" class="text-xs font-extrabold text-orange-600">إضافة منتج جديد إلى الكتالوج</h4>
+              <button type="button" id="cancelEditBtn" onclick="cancelEditProduct()" class="hidden text-xs text-rose-600 underline">إلغاء التعديل</button>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">اسم المنتج والموديل *</label>
+              <input id="newProdName" type="text" required placeholder="مثال: شاشة Samsung A54 أصلية (STC)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">التصنيف</label>
+                <select id="newProdCategory" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+                  <option value="screens">شاشات جوالات</option>
+                  <option value="batteries">بطاريات ميرولا أورنج</option>
+                  <option value="tools">معدات صيانة</option>
+                  <option value="accessories">سماعات وإكسسوارات</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الشركة / الماركة</label>
+                <input id="newProdBrand" type="text" placeholder="Samsung, Infinix, Xiaomi..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الجودة / الفئة</label>
+                <input id="newProdQuality" type="text" placeholder="STC Grade A" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">السعر الأساسي ($) *</label>
+                <input id="newProdPrice" type="number" step="0.5" required placeholder="15" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between bg-orange-50/70 border border-orange-200/70 rounded-xl p-3">
+              <label class="flex items-center gap-2 text-xs font-bold text-slate-800 cursor-pointer">
+                <input id="newProdHasFrame" type="checkbox" class="rounded text-orange-500" />
+                <span>يتوفر خيار (مع حامل شاشة)</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] text-slate-500">زيادة الحامل ($):</span>
+                <input id="newProdFrameExtra" type="number" step="0.5" value="3" class="w-16 px-2 py-1 text-xs rounded-lg border border-slate-300 bg-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">شارة مميزة (اختياري)</label>
+                <input id="newProdBadge" type="text" placeholder="الأكثر طلباً / كفالة سنة" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">نص الكفالة (اختياري)</label>
+                <input id="newProdWarranty" type="text" placeholder="اتركه فارغاً للكفالة الافتراضية" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">وصف مختصر</label>
+              <textarea id="newProdDesc" rows="2" placeholder="مواصفات الشاشة أو البطارية..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-2">
+              <button id="formSubmitBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md">حفظ وإضافة للمتجر</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- تبويب إعدادات المحل والصرف -->
+        <div id="tabPanel-settings" class="hidden">
+          <form id="storeSettingsForm" class="space-y-3">
+            <div class="bg-orange-50 border border-orange-200 rounded-xl p-3">
+              <label class="block text-xs font-extrabold text-orange-900 mb-1">سعر صرف الدولار مقابل الليرة السورية (ل.س)</label>
+              <input id="adminExchangeRate" type="number" required class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-orange-300 bg-white" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">شريط الإعلان العلوي</label>
+              <input id="cfgTopAnnouncement" type="text" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">الوصف أسفل اسم المتجر</label>
+              <input id="cfgStoreSubtitle" type="text" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">النص التعريفي في الواجهة الرئيسية</label>
+              <textarea id="cfgHeroSubtitle" rows="2" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">عنوان المحل</label>
+              <input id="cfgAddress" type="text" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">رقم واتساب (مع 963)</label>
+                <input id="cfgWhatsappPrimary" type="text" dir="ltr" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الرقم الأساسي</label>
+                <input id="cfgPhonePrimary" type="text" dir="ltr" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">الرقم الثاني</label>
+                <input id="cfgPhoneSecondary" type="text" dir="ltr" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="exportStoreBackup()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">تصدير نسخة احتياطية</button>
+                <label class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                  استيراد نسخة
+                  <input type="file" accept=".json" onchange="importStoreBackup(event)" class="hidden" />
+                </label>
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-orange-500 text-white font-bold text-xs transition">حفظ كافة الإعدادات</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- تبويب تغيير كلمة السر -->
+        <div id="tabPanel-security" class="hidden">
+          <form id="changePasswordForm" class="space-y-3 max-w-md mx-auto py-2">
+            <h4 class="text-sm font-extrabold text-slate-900">تغيير كلمة سر لوحة التحكم</h4>
+            <p class="text-xs text-slate-500">يُنصح بتغيير كلمة السر الافتراضية (1234) لحماية الأسعار وإعدادات المتجر.</p>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">كلمة السر الحالية *</label>
+              <input id="secCurrentPass" type="password" required placeholder="أدخل كلمة السر الحالية" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">كلمة السر الجديدة *</label>
+              <input id="secNewPass" type="password" required minlength="4" placeholder="4 أحرف أو أرقام على الأقل" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">تأكيد كلمة السر الجديدة *</label>
+              <input id="secConfirmPass" type="password" required minlength="4" placeholder="أعد كتابة كلمة السر الجديدة" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200" />
+            </div>
+
+            <div class="pt-2 flex items-center justify-between">
+              <button type="button" onclick="resetCatalogToDefault()" class="text-xs text-rose-600 hover:underline">استعادة المنتجات الافتراضية</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md">تحديث كلمة السر</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- إشعار منبثق -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+    <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script>
+    const INITIAL_PRODUCTS = [
+      {
+        id: "scr-infinix-smart8",
+        name: "شاشة Infinix Smart 8 أصلية (STC)",
+        category: "screens",
+        brand: "Infinix",
+        quality: "STC Grade A",
+        sku: "STC-INF-S8",
+        priceUsd: 13.5,
+        frameExtraUsd: 3.0,
+        hasFrameOption: true,
+        warranty: "فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر",
+        description: "شاشة STC عالية السطوع والألوان لهاتف انفينكس سمارت 8 مع استجابة لمس فائقة ومطابقة باركود الضمان.",
+        inStock: true,
+        badge: "الأكثر طلباً"
+      },
+      {
+        id: "scr-infinix-smart7",
+        name: "شاشة Infinix Smart 7 أصلية (STC)",
+        category: "screens",
+        brand: "Infinix",
+        quality: "STC Grade A",
+        sku: "STC-INF-S7",
+        priceUsd: 13.0,
+        frameExtraUsd: 3.0,
+        hasFrameOption: true,
+        warranty: "فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر",
+        description: "شاشة سمارت 7 فئة أولى STC بإضاءة ممتازة وزوايا رؤية واضحة، متوفرة مع حامل شاشة أو بدون.",
+        inStock: true,
+        badge: "متوفر جملة ومفرق"
+      },
+      {
+        id: "scr-redmi-note10pro",
+        name: "شاشة Xiaomi Redmi Note 10 Pro",
+        category: "screens",
+        brand: "Xiaomi",
+        quality: "OLED / Incell Pro",
+        sku: "STC-XIA-N10P",
+        priceUsd: 26.0,
+        frameExtraUsd: 4.5,
+        hasFrameOption: true,
+        warranty: "فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر",
+        description: "شاشة ريدمي نوت 10 برو بألوان مشبعة وسطوع عالٍ، تدعم معدل التحديث السلس مع خيار الإطار الكامل.",
+        inStock: true,
+        badge: "جودة عالية"
+      },
+      {
+        id: "scr-samsung-a920",
+        name: "شاشة Samsung Galaxy A9 (A920)",
+        category: "screens",
+        brand: "Samsung",
+        quality: "OLED Grade A",
+        sku: "STC-SAM-A920",
+        priceUsd: 29.0,
+        frameExtraUsd: 4.5,
+        hasFrameOption: true,
+        warranty: "فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر",
+        description: "شاشة سامسونج A920 (A9 2018) بتباين ألوان ممتاز ودقة عرض عالية مع ضمان الحسن ميرولا أورنج.",
+        inStock: true,
+        badge: "STC مضمون"
+      },
+      {
+        id: "scr-tecno-spark10",
+        name: "شاشة Tecno Spark 10 / Spark 10C (STC)",
+        category: "screens",
+        brand: "Tecno",
+        quality: "STC Grade A",
+        sku: "STC-TEC-SP10",
+        priceUsd: 14.0,
+        frameExtraUsd: 3.0,
+        hasFrameOption: true,
+        warranty: "فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر",
+        description: "شاشة تكنو سبارك 10 / 10C بلمس دقيق وإضاءة نقية، جاهزة للتركيب الفوري.",
+        inStock: true,
+        badge: ""
+      },
+      {
+        id: "scr-honor-x7a",
+        name: "شاشة Honor X7a / X8a (STC)",
+        category: "screens",
+        brand: "Honor",
+        quality: "STC Grade A",
+        sku: "STC-HON-X7A",
+        priceUsd: 16.5,
+        frameExtraUsd: 3.5,
+        hasFrameOption: true,
+        warranty: "فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر",
+        description: "شاشة هونر X7a / X8a فائقة الوضوح مع فلاتة أصلية متينة ومقاومة للانثناء.",
+        inStock: true,
+        badge: ""
+      },
+      {
+        id: "scr-huawei-y9a",
+        name: "شاشة Huawei Y9a / Nova 7i (STC)",
+        category: "screens",
+        brand: "Huawei",
+        quality: "STC Grade A",
+        sku: "STC-HUA-Y9A",
+        priceUsd: 17.5,
+        frameExtraUsd: 3.5,
+        hasFrameOption: true,
+        warranty: "فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر",
+        description: "شاشة هواوي Y9a ونوفا 7i كاملة بدون حواف مزعجة مع استجابة تاتش سريعة.",
+        inStock: true,
+        badge: ""
+      },
+      {
+        id: "scr-oppo-realme-c53",
+        name: "شاشة Realme C53 / Oppo A57 (STC)",
+        category: "screens",
+        brand: "Realme",
+        quality: "STC Grade A",
+        sku: "STC-REL-C53",
+        priceUsd: 15.0,
+        frameExtraUsd: 3.0,
+        hasFrameOption: true,
+        warranty: "فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر",
+        description: "شاشة ريلمي C53 متوافقة بدقة 100%، متوفرة بإطار أو بدون إطار حسب طلب الفني.",
+        inStock: true,
+        badge: ""
+      },
+      {
+        id: "scr-vivo-itel-s23",
+        name: "شاشة Itel S23 / Vivo Y22 (STC)",
+        category: "screens",
+        brand: "Itel",
+        quality: "STC Grade A",
+        sku: "STC-ITL-S23",
+        priceUsd: 14.5,
+        frameExtraUsd: 3.0,
+        hasFrameOption: true,
+        warranty: "فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر",
+        description: "شاشة آيتل S23 وفيفو Y22 بأداء مستقر وسطوع ممتاز تحت أشعة الشمس.",
+        inStock: true,
+        badge: ""
+      },
+      {
+        id: "bat-poco-m3",
+        name: "بطارية Poco M3 / Redmi 9T (BN62) - ميرولا أورنج",
+        category: "batteries",
+        brand: "Xiaomi",
+        quality: "سعة حقيقية 6000mAh",
+        sku: "MRL-BN62",
+        priceUsd: 9.5,
+        frameExtraUsd: 0,
+        hasFrameOption: false,
+        warranty: "كفالة ميرولا أورنج الحقيقية لمدة سنة كاملة (12 شهراً)",
+        description: "بطارية ميرولا أورنج سعة 6000 مللي أمبير حقيقية لبوكو M3 وريدمي 9T مع دارة حماية مزدوجة من الشحن الزائد.",
+        inStock: true,
+        badge: "كفالة سنة"
+      },
+      {
+        id: "bat-oneplus-9",
+        name: "بطارية OnePlus 9 5G - ميرولا أورنج",
+        category: "batteries",
+        brand: "OnePlus",
+        quality: "سعة أصلية 4500mAh",
+        sku: "MRL-OP9-5G",
+        priceUsd: 12.0,
+        frameExtraUsd: 0,
+        hasFrameOption: false,
+        warranty: "كفالة ميرولا أورنج الحقيقية لمدة سنة كاملة (12 شهراً)",
+        description: "بطارية ون بلس 9 5G تدعم الشحن السريع بثبات حرارة ممتاز وعمر افتراضي طويل.",
+        inStock: true,
+        badge: "كفالة سنة"
+      },
+      {
+        id: "bat-samsung-a51",
+        name: "بطارية Samsung Galaxy A51 / A71 - ميرولا أورنج",
+        category: "batteries",
+        brand: "Samsung",
+        quality: "خلايا ليثيوم عالية الكثافة",
+        sku: "MRL-SAM-A51",
+        priceUsd: 8.5,
+        frameExtraUsd: 0,
+        hasFrameOption: false,
+        warranty: "كفالة ميرولا أورنج الحقيقية لمدة سنة كاملة (12 شهراً)",
+        description: "بطارية ميرولا أورنج لسامسونج A51 بأداء ثابت طوال اليوم وضمان استبدال فوري في حال أي خلل مصنعي.",
+        inStock: true,
+        badge: "الأكثر مبيعاً"
+      },
+      {
+        id: "bat-infinix-hot10",
+        name: "بطارية Infinix Hot 10 / Note 10 (BL-49GX) - ميرولا أورنج",
+        category: "batteries",
+        brand: "Infinix",
+        quality: "سعة حقيقية 5200mAh",
+        sku: "MRL-INF-49GX",
+        priceUsd: 8.0,
+        frameExtraUsd: 0,
+        hasFrameOption: false,
+        warranty: "كفالة ميرولا أورنج الحقيقية لمدة سنة كاملة (12 شهراً)",
+        description: "بطارية ميرولا أورنج مخصصة لأجهزة انفينكس بقدرة تحمل عالية وكفاءة شحن ممتازة.",
+        inStock: true,
+        badge: "كفالة سنة"
+      },
+      {
+        id: "tool-best-9x",
+        name: "مجهر / مكبر BEST 9X المدمج للصيانة الدقيقة",
+        category: "tools",
+        brand: "BEST",
+        quality: "تكبير بصري 9X مدمج",
+        sku: "TL-BEST-9X",
+        priceUsd: 18.0,
+        frameExtraUsd: 0,
+        hasFrameOption: false,
+        warranty: "فحص وتشغيل فوري في المحل",
+        description: "مجهر ومكبر BEST المدمج بقوة تكبير 9X مثالي لفحص مسارات البورد، آيسيات الشحن، ونقاط اللحام الدقيقة.",
+        inStock: true,
+        badge: "توصية الفنيين"
+      },
+      {
+        id: "tool-multimeter",
+        name: "أفوميتر رقمي احترافي (Digital Multimeter)",
+        category: "tools",
+        brand: "ProTools",
+        quality: "دقة قياس عالية + جرس فحص سريع",
+        sku: "TL-AVO-PRO",
+        priceUsd: 14.0,
+        frameExtraUsd: 0,
+        hasFrameOption: false,
+        warranty: "فحص وتشغيل فوري",
+        description: "جهاز أفوميتر سريع الاستجابة لفحص الممانعات، الفولتية، والدارات القصيرة في بوردات الهواتف الذكية.",
+        inStock: true,
+        badge: ""
+      },
+      {
+        id: "tool-hotair",
+        name: "محطة لحام هواء حار رقمية (Hot Air Station)",
+        category: "tools",
+        brand: "ProTools",
+        quality: "تحكم دقيق بالحرارة وتدفق الهواء",
+        sku: "TL-HOTAIR-858",
+        priceUsd: 42.0,
+        frameExtraUsd: 0,
+        hasFrameOption: false,
+        warranty: "كفالة تشغيل",
+        description: "محطة هواء حار تسخين سريع وثبات حراري ممتاز لفك وتركيب الكونكتورات والآيسيات بأمان.",
+        inStock: true,
+        badge: ""
+      },
+      {
+        id: "tool-flux-paste",
+        name: "فلكس لحام + معجون قصدير احترافي (Flux & Solder Paste)",
+        category: "tools",
+        brand: "Mechanic",
+        quality: "درجة انصهار مثالية 183°C",
+        sku: "TL-FLX-183",
+        priceUsd: 5.5,
+        frameExtraUsd: 0,
+        hasFrameOption: false,
+        warranty: "منتج أصلي",
+        description: "طقم فلكس نظيف بدون بقايا كربونية مع معجون قصدير عالي الجودة لأعمال الشبلنة واللحام الدقيق.",
+        inStock: true,
+        badge: ""
+      },
+      {
+        id: "acc-earphones-pro",
+        name: "سماعات سلكية محيطية عازلة للضجيج (جملة / مفرق)",
+        category: "accessories",
+        brand: "Merolla Audio",
+        quality: "صوت نقي + مايكروفون HD",
+        sku: "ACC-EAR-01",
+        priceUsd: 3.5,
+        frameExtraUsd: 0,
+        hasFrameOption: false,
+        warranty: "فحص فوري",
+        description: "سماعات أذن مريحة بصوت جهوري واضح وسلك مقاوم للتشابك، متوفرة بأسعار خاصة لطلبات الجملة.",
+        inStock: true,
+        badge: "سعر الجملة"
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      PRODUCTS: 'hasan_merolla_products_v2',
+      CART: 'hasan_merolla_cart_v2',
+      CURRENCY: 'hasan_merolla_currency_v2',
+      EXCHANGE_RATE: 'hasan_merolla_rate_v2',
+      STORE_CONFIG: 'hasan_merolla_config_v2',
+      ADMIN_PASS_HASH: 'hasan_merolla_admin_pass_v2'
+    };
+
+    const DEFAULT_STORE_CONFIG = {
+      storeTitle: "الحسن ميرولا أورنج",
+      storeSubtitle: "للاتصالات والصيانة وقطع التبديل • حمص",
+      heroSubtitle: "تشكيلة متكاملة من شاشات STC (مع حامل شاشة أو بدون) لأجهزة Infinix, Tecno, Samsung, Honor, Huawei, Xiaomi, Oppo, Realme, Vivo, Itel، بالإضافة إلى بطاريات ميرولا أورنج بكفالة سنة كاملة ومعدات الصيانة الاحترافية.",
+      address: "حمص - شارع الحضارة، دخلة شارع العشاق، مقابل معجنات الأمير وكفتريا غوستو",
+      whatsappPrimary: "963954322605",
+      phonePrimary: "0954322605",
+      phoneSecondary: "0931627153",
+      topAnnouncement: "توصيل مجاني داخل مدينة حمص لطلبات الشاشات والبطاريات • جملة ومفرق"
+    };
+
+    function simpleHash(str) {
+      let hash = 5381;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) + hash) + str.charCodeAt(i);
+      }
+      return 'HMO_' + (hash >>> 0).toString(16);
+    }
+
+    const DEFAULT_PASS_HASH = simpleHash('1234');
+
+    let state = {
+      products: [],
+      cart: [],
+      currency: 'USD',
+      exchangeRate: 13500,
+      storeConfig: { ...DEFAULT_STORE_CONFIG },
+      selectedCategory: 'all',
+      selectedBrand: 'all',
+      searchQuery: '',
+      frameSelections: {},
+      orderType: 'retail',
+      isAdminAuthenticated: false,
+      activeAdminTab: 'products',
+      editingProductId: null
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      applyStoreConfigToDOM();
+      renderBrandFilters();
+      renderProducts();
+      updateCartUI();
+      updateCurrencyButtons();
+      bindEvents();
+    });
+
+    function loadState() {
+      try {
+        const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        state.products = savedProducts ? JSON.parse(savedProducts) : [...INITIAL_PRODUCTS];
+
+        const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+        state.cart = savedCart ? JSON.parse(savedCart) : [];
+
+        const savedCurrency = localStorage.getItem(STORAGE_KEYS.CURRENCY);
+        if (savedCurrency === 'USD' || savedCurrency === 'SYP') state.currency = savedCurrency;
+
+        const savedRate = localStorage.getItem(STORAGE_KEYS.EXCHANGE_RATE);
+        if (savedRate && !isNaN(Number(savedRate)) && Number(savedRate) > 0) state.exchangeRate = Number(savedRate);
+
+        const savedConfig = localStorage.getItem(STORAGE_KEYS.STORE_CONFIG);
+        if (savedConfig) state.storeConfig = { ...DEFAULT_STORE_CONFIG, ...JSON.parse(savedConfig) };
+
+        if (!localStorage.getItem(STORAGE_KEYS.ADMIN_PASS_HASH)) {
+          localStorage.setItem(STORAGE_KEYS.ADMIN_PASS_HASH, DEFAULT_PASS_HASH);
+        }
+      } catch (e) {
+        state.products = [...INITIAL_PRODUCTS];
+        state.cart = [];
+        state.storeConfig = { ...DEFAULT_STORE_CONFIG };
+      }
+
+      state.products.forEach(p => {
+        if (state.frameSelections[p.id] === undefined) state.frameSelections[p.id] = false;
+      });
+    }
+
+    function saveProducts() { localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(state.products)); }
+    function saveCart() { localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(state.cart)); }
+    function saveStoreConfig() { localStorage.setItem(STORAGE_KEYS.STORE_CONFIG, JSON.stringify(state.storeConfig)); }
+
+    function applyStoreConfigToDOM() {
+      const cfg = state.storeConfig;
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('domTopAnnouncement', cfg.topAnnouncement);
+      setTxt('domStoreSubtitle', cfg.storeSubtitle);
+      setTxt('domHeroSubtitle', cfg.heroSubtitle);
+      setTxt('domStoreAddress', cfg.address);
+
+      const p1 = document.getElementById('domPhonePrimary');
+      if (p1) { p1.textContent = cfg.phonePrimary; p1.href = `https://wa.me/${cfg.whatsappPrimary}`; }
+      const p2 = document.getElementById('domPhoneSecondary');
+      if (p2) { p2.textContent = cfg.phoneSecondary; p2.href = `tel:${cfg.phoneSecondary}`; }
+      const tp = document.getElementById('domTopPhone');
+      if (tp) { tp.textContent = cfg.phonePrimary; tp.href = `tel:${cfg.phonePrimary}`; }
+    }
+
+    function formatPrice(usdAmount) {
+      if (state.currency === 'USD') {
+        return `$${Number(usdAmount).toFixed(2).replace(/\.00$/, '')}`;
+      } else {
+        const syp = Math.round((Number(usdAmount) * state.exchangeRate) / 500) * 500;
+        return `${syp.toLocaleString('ar-SY')} ل.س`;
+      }
+    }
+
+    function getProductUnitPrice(product, withFrame = false) {
+      const base = Number(product.priceUsd) || 0;
+      const extra = (product.hasFrameOption && withFrame) ? (Number(product.frameExtraUsd) || 0) : 0;
+      return base + extra;
+    }
+
+    function toggleCurrency() {
+      state.currency = state.currency === 'USD' ? 'SYP' : 'USD';
+      localStorage.setItem(STORAGE_KEYS.CURRENCY, state.currency);
+      updateCurrencyButtons();
+      renderProducts();
+      updateCartUI();
+    }
+
+    function updateCurrencyButtons() {
+      const btn = document.getElementById('currencyToggleBtn');
+      const rateBadge = document.getElementById('exchangeRateIndicator');
+      if (btn) {
+        btn.innerHTML = state.currency === 'USD'
+          ? `<span class="font-bold text-orange-400">$ USD</span> <span class="text-xs text-slate-300 hidden sm:inline">| ل.س</span>`
+          : `<span class="font-bold text-emerald-400">ل.س SYP</span> <span class="text-xs text-slate-300 hidden sm:inline">| $</span>`;
+      }
+      if (rateBadge) {
+        rateBadge.textContent = `سعر الصرف: 1$ = ${state.exchangeRate.toLocaleString('en-US')} ل.س`;
+      }
+    }
+
+    function renderBrandFilters() {
+      const container = document.getElementById('brandFilterContainer');
+      if (!container) return;
+      const brands = ['all', ...new Set(state.products.map(p => p.brand))];
+      container.innerHTML = brands.map(brand => {
+        const label = brand === 'all' ? 'كل الماركات' : brand;
+        const active = state.selectedBrand === brand;
+        return `
+          <button onclick="selectBrand('${brand}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition ${active ? 'bg-slate-900 text-white shadow-sm' : 'bg-white text-slate-600 border border-slate-200 hover:border-orange-400 hover:text-orange-600'}">
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      document.querySelectorAll('[data-cat-btn]').forEach(btn => {
+        const isSelected = btn.getAttribute('data-cat-btn') === cat;
+        btn.className = isSelected
+          ? 'px-4 py-2 rounded-xl text-sm font-bold bg-orange-500 text-white shadow-md shadow-orange-500/20 whitespace-nowrap transition'
+          : 'px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:border-orange-400 whitespace-nowrap transition';
+      });
+      renderProducts();
+    }
+
+    function selectBrand(brand) {
+      state.selectedBrand = brand;
+      renderBrandFilters();
+      renderProducts();
+    }
+
+    function toggleFrameOption(productId, withFrame) {
+      state.frameSelections[productId] = withFrame;
+      renderProducts();
+    }
+
+    function getCategoryLabel(cat) {
+      const map = { screens: 'شاشات جوالات', batteries: 'بطاريات ميرولا أورنج', tools: 'معدات صيانة', accessories: 'سماعات وإكسسوارات' };
+      return map[cat] || 'منتجات متنوعة';
+    }
+
+    function getCategoryIcon(cat) {
+      const icons = {
+        screens: `<svg class="w-10 h-10 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" stroke-width="1.8"/><line x1="12" y1="18" x2="12.01" y2="18" stroke-width="2" stroke-linecap="round"/></svg>`,
+        batteries: `<svg class="w-10 h-10 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="7" y="4" width="10" height="17" rx="2" stroke-width="1.8"/><path d="M10 2h4v2h-4z" stroke-width="1.8"/><path d="M12 9v6m-2-3h4" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+        tools: `<svg class="w-10 h-10 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+        accessories: `<svg class="w-10 h-10 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6" stroke-width="1.8"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" stroke-width="1.8"/></svg>`
+      };
+      return icons[cat] || icons.screens;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const countEl = document.getElementById('productsCount');
+      if (!grid) return;
+
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        const matchCat = state.selectedCategory === 'all' || p.category === state.selectedCategory;
+        const matchBrand = state.selectedBrand === 'all' || p.brand === state.selectedBrand;
+        const matchSearch = !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.brand.toLowerCase().includes(q) ||
+          p.sku.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.quality.toLowerCase().includes(q);
+        return matchCat && matchBrand && matchSearch;
+      });
+
+      if (countEl) countEl.textContent = `عرض ${filtered.length} منتج من أصل ${state.products.length}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-12 text-center">
+            <h3 class="text-lg font-bold text-slate-900 mb-1">لم يتم العثور على منتجات مطابقة</h3>
+            <p class="text-sm text-slate-500 mb-4">جرّب البحث باسم الموديل مثل: Smart 8 أو Note 10 Pro أو Poco M3 أو مجهر</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl text-sm transition">إظهار جميع المنتجات</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(product => {
+        const withFrame = Boolean(state.frameSelections[product.id]);
+        const finalPriceUsd = getProductUnitPrice(product, withFrame);
+        const available = product.inStock !== false;
+
+        return `
+          <div class="product-card bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between ${!available ? 'opacity-75' : ''}">
+            <div>
+              <div class="p-4 bg-gradient-to-bl from-slate-900 via-slate-800 to-slate-900 text-white relative">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-orange-300 border border-orange-400/20">${getCategoryLabel(product.category)}</span>
+                  ${!available
+                    ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white">نفد مؤقتاً</span>`
+                    : (product.badge ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-orange-500 text-white">${product.badge}</span>` : `<span class="text-[11px] font-mono text-slate-400">${product.sku}</span>`)
+                  }
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <div class="w-14 h-14 rounded-xl bg-slate-950/70 border border-slate-700 flex items-center justify-center shrink-0">${getCategoryIcon(product.category)}</div>
+                  <div>
+                    <div class="text-xs text-orange-400 font-bold mb-0.5">${product.brand} • ${product.quality}</div>
+                    <h3 class="font-bold text-base leading-snug text-white">${product.name}</h3>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4">
+                <p class="text-xs text-slate-600 leading-relaxed mb-3">${product.description}</p>
+                <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-xl p-2.5 mb-3 flex items-start gap-2">
+                  <svg class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/></svg>
+                  <span class="text-[11px] font-semibold text-emerald-900 leading-tight">${product.warranty}</span>
+                </div>
+
+                ${product.hasFrameOption ? `
+                  <div class="mb-3">
+                    <label class="block text-[11px] font-bold text-slate-500 mb-1.5">اختر نوع التجهيز:</label>
+                    <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                      <button type="button" onclick="toggleFrameOption('${product.id}', false)" class="py-1.5 px-2 rounded-lg text-xs font-bold transition ${!withFrame ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-800'}">بدون حامل شاشة</button>
+                      <button type="button" onclick="toggleFrameOption('${product.id}', true)" class="py-1.5 px-2 rounded-lg text-xs font-bold transition ${withFrame ? 'bg-orange-500 text-white shadow-sm' : 'text-slate-500 hover:text-slate-800'}">مع حامل (+${formatPrice(product.frameExtraUsd)})</button>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="px-4 pb-4 pt-2 border-t border-slate-100 flex items-center justify-between gap-3">
+              <div>
+                <span class="block text-[11px] text-slate-400 font-semibold">السعر الحالي</span>
+                <span class="text-lg font-extrabold text-slate-900">${formatPrice(finalPriceUsd)}</span>
+              </div>
+              <button onclick="addToCart('${product.id}')" ${!available ? 'disabled' : ''} class="px-4 py-2.5 ${available ? 'bg-slate-900 hover:bg-orange-500 text-white cursor-pointer' : 'bg-slate-200 text-slate-400 cursor-not-allowed'} font-bold rounded-xl text-xs flex items-center gap-1.5 transition shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 5v14m-7-7h14" stroke-width="2.2" stroke-linecap="round"/></svg>
+                <span>${available ? 'أضف للسلة' : 'غير متوفر'}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetFilters() {
+      state.selectedCategory = 'all';
+      state.selectedBrand = 'all';
+      state.searchQuery = '';
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.value = '';
+      selectCategory('all');
+      renderBrandFilters();
+    }
+
+    function addToCart(productId) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product || product.inStock === false) return;
+
+      const withFrame = product.hasFrameOption ? Boolean(state.frameSelections[product.id]) : false;
+      const cartKey = `${product.id}_${withFrame ? 'frame' : 'noframe'}`;
+      const unitPriceUsd = getProductUnitPrice(product, withFrame);
+
+      const existing = state.cart.find(item => item.cartKey === cartKey);
+      if (existing) existing.qty += 1;
+      else {
+        state.cart.push({
+          cartKey, productId: product.id, name: product.name, sku: product.sku,
+          brand: product.brand, category: product.category, withFrame,
+          hasFrameOption: product.hasFrameOption, unitPriceUsd, qty: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+      showToast(`تمت إضافة "${product.name}" إلى السلة`);
+    }
+
+    function updateCartQty(cartKey, delta) {
+      const idx = state.cart.findIndex(item => item.cartKey === cartKey);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+      saveCart();
+      updateCartUI();
+    }
+
+    function clearCart() { state.cart = []; saveCart(); updateCartUI(); }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartCountBadge');
+      const itemsContainer = document.getElementById('cartItemsContainer');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const totalItemsCount = state.cart.reduce((sum, item) => sum + item.qty, 0);
+
+      if (badge) {
+        badge.textContent = totalItemsCount;
+        badge.classList.toggle('hidden', totalItemsCount === 0);
+      }
+
+      const totalUsd = state.cart.reduce((sum, item) => sum + item.unitPriceUsd * item.qty, 0);
+      if (subtotalEl) subtotalEl.textContent = formatPrice(totalUsd);
+      if (!itemsContainer) return;
+
+      if (state.cart.length === 0) {
+        itemsContainer.innerHTML = `<div class="text-center py-12 px-4"><p class="font-bold text-slate-700 mb-1">سلة المشتريات فارغة حالياً</p><p class="text-xs text-slate-500">اختر الشاشات أو البطاريات لإضافتها إلى فاتورتك</p></div>`;
+        return;
+      }
+
+      itemsContainer.innerHTML = state.cart.map(item => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-3">
+          <div class="flex-1 min-w-0">
+            <h4 class="font-bold text-xs text-slate-900 truncate">${item.name}</h4>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="text-[11px] font-mono text-slate-400">${item.sku}</span>
+              ${item.hasFrameOption ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-orange-100 text-orange-700">${item.withFrame ? 'مع حامل شاشة' : 'بدون حامل'}</span>` : ''}
+            </div>
+            <div class="text-xs font-extrabold text-orange-600 mt-1">${formatPrice(item.unitPriceUsd * item.qty)} <span class="text-[10px] font-normal text-slate-400">(${formatPrice(item.unitPriceUsd)} للقطعة)</span></div>
+          </div>
+          <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg p-1">
+            <button onclick="updateCartQty('${item.cartKey}', -1)" class="w-6 h-6 rounded bg-slate-100 hover:bg-rose-100 hover:text-rose-600 font-bold text-sm flex items-center justify-center">-</button>
+            <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+            <button onclick="updateCartQty('${item.cartKey}', 1)" class="w-6 h-6 rounded bg-slate-100 hover:bg-emerald-100 hover:text-emerald-600 font-bold text-sm flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() { document.getElementById('cartDrawer')?.classList.remove('hidden'); }
+    function closeCart() { document.getElementById('cartDrawer')?.classList.add('hidden'); }
+
+    function setOrderType(type) {
+      state.orderType = type;
+      document.getElementById('btnOrderRetail').className = type === 'retail' ? 'py-2 px-3 rounded-lg text-xs font-bold bg-slate-900 text-white' : 'py-2 px-3 rounded-lg text-xs font-bold bg-slate-100 text-slate-600';
+      document.getElementById('btnOrderWholesale').className = type === 'wholesale' ? 'py-2 px-3 rounded-lg text-xs font-bold bg-orange-500 text-white' : 'py-2 px-3 rounded-lg text-xs font-bold bg-slate-100 text-slate-600';
+    }
+
+    function setNeighborhood(area) {
+      const input = document.getElementById('customerAddressInput');
+      if (input) input.value = `حمص - ${area}`;
+    }
+
+    function buildInvoiceText() {
+      const customerName = document.getElementById('customerNameInput')?.value.trim() || 'زبون كريم';
+      const customerPhone = document.getElementById('customerPhoneInput')?.value.trim() || 'غير محدد';
+      const customerAddress = document.getElementById('customerAddressInput')?.value.trim() || 'حمص';
+      const notes = document.getElementById('customerNotesInput')?.value.trim() || '';
+      const orderTypeLabel = state.orderType === 'wholesale' ? 'طلب جملة (محلات / فنيي صيانة)' : 'طلب مفرق';
+      const totalUsd = state.cart.reduce((sum, item) => sum + item.unitPriceUsd * item.qty, 0);
+
+      const lines = [
+        `*طلب جديد - ${state.storeConfig.storeTitle} للاتصالات والصيانة*`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `👤 *الاسم:* ${customerName}`,
+        `📞 *الهاتف:* ${customerPhone}`,
+        `📍 *العنوان:* ${customerAddress}`,
+        `🏷️ *نوع الطلب:* ${orderTypeLabel}`,
+        `💱 *العملة المعروضة:* ${state.currency === 'USD' ? 'الدولار الأمريكي ($)' : `الليرة السورية (1$ = ${state.exchangeRate} ل.س)`}`,
+        `━━━━━━━━━━━━━━━━━━`,
+        `*تفاصيل الأصناف:*`
+      ];
+
+      state.cart.forEach((item, index) => {
+        const frameLabel = item.hasFrameOption ? (item.withFrame ? ' [مع حامل شاشة]' : ' [بدون حامل]') : '';
+        lines.push(`${index + 1}. ${item.name}${frameLabel}`);
+        lines.push(`   الكمية: ${item.qty} × ${formatPrice(item.unitPriceUsd)} = *${formatPrice(item.unitPriceUsd * item.qty)}*`);
+      });
+
+      lines.push(`━━━━━━━━━━━━━━━━━━`);
+      lines.push(`🚚 *التوصيل داخل حمص:* مجاني`);
+      lines.push(`💰 *الإجمالي النهائي:* *${formatPrice(totalUsd)}*`);
+      if (notes) lines.push(`📝 *ملاحظات:* ${notes}`);
+      lines.push(`━━━━━━━━━━━━━━━━━━`);
+      lines.push(`📍 عنوان المحل: ${state.storeConfig.address}`);
+      return lines.join('\n');
+    }
+
+    function checkoutWhatsApp() {
+      if (state.cart.length === 0) { showToast('يرجى إضافة منتجات إلى السلة أولاً'); return; }
+      const text = buildInvoiceText();
+      window.open(`https://wa.me/${state.storeConfig.whatsappPrimary}?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    function showDirectReceipt() {
+      if (state.cart.length === 0) { showToast('يرجى إضافة منتجات إلى السلة أولاً'); return; }
+      const pre = document.getElementById('receiptContent');
+      if (pre) pre.textContent = buildInvoiceText().replace(/\*/g, '');
+      document.getElementById('receiptModal')?.classList.remove('hidden');
+    }
+
+    function closeReceiptModal() { document.getElementById('receiptModal')?.classList.add('hidden'); }
+    function copyReceiptText() {
+      navigator.clipboard.writeText(document.getElementById('receiptContent')?.textContent || '').then(() => showToast('تم نسخ الفاتورة إلى الحافظة'));
+    }
+
+    // لوحة التحكم المحمية بكلمة سر
+    function openAdminGate() {
+      if (state.isAdminAuthenticated) openAdminDashboard();
+      else {
+        const passInput = document.getElementById('adminLoginPassword');
+        if (passInput) passInput.value = '';
+        document.getElementById('adminLoginError')?.classList.add('hidden');
+        document.getElementById('adminLoginModal')?.classList.remove('hidden');
+        setTimeout(() => passInput?.focus(), 100);
+      }
+    }
+
+    function closeAdminLoginModal() { document.getElementById('adminLoginModal')?.classList.add('hidden'); }
+    function toggleLoginPassVisibility() {
+      const inp = document.getElementById('adminLoginPassword');
+      if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const inp = document.getElementById('adminLoginPassword');
+      const box = document.getElementById('adminLoginBox');
+      const errEl = document.getElementById('adminLoginError');
+      const entered = (inp?.value || '').trim();
+      const storedHash = localStorage.getItem(STORAGE_KEYS.ADMIN_PASS_HASH) || DEFAULT_PASS_HASH;
+
+      if (simpleHash(entered) === storedHash) {
+        state.isAdminAuthenticated = true;
+        closeAdminLoginModal();
+        openAdminDashboard();
+        showToast('تم تسجيل الدخول إلى لوحة التحكم بنجاح');
+      } else {
+        errEl?.classList.remove('hidden');
+        box?.classList.remove('shake-error');
+        void box?.offsetWidth;
+        box?.classList.add('shake-error');
+      }
+    }
+
+    function logoutAdmin() {
+      state.isAdminAuthenticated = false;
+      closeAdminModal();
+      showToast('تم قفل لوحة التحكم وتسجيل الخروج');
+    }
+
+    function openAdminDashboard() {
+      state.editingProductId = null;
+      document.getElementById('adminModal')?.classList.remove('hidden');
+      switchAdminTab('products');
+      populateAdminSettingsFields();
+    }
+
+    function closeAdminModal() { document.getElementById('adminModal')?.classList.add('hidden'); }
+
+    function switchAdminTab(tab) {
+      state.activeAdminTab = tab;
+      ['products', 'add', 'settings', 'security'].forEach(t => {
+        const btn = document.getElementById(`tabBtn-${t}`);
+        const panel = document.getElementById(`tabPanel-${t}`);
+        if (btn) btn.className = t === tab ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-sm whitespace-nowrap transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap transition';
+        if (panel) panel.classList.toggle('hidden', t !== tab);
+      });
+      if (tab === 'products') renderAdminProductsList();
+    }
+
+    function renderAdminProductsList() {
+      const container = document.getElementById('adminProductsList');
+      const filterQ = (document.getElementById('adminProductSearch')?.value || '').trim().toLowerCase();
+      if (!container) return;
+
+      const list = state.products.filter(p => !filterQ || p.name.toLowerCase().includes(filterQ) || p.brand.toLowerCase().includes(filterQ) || p.sku.toLowerCase().includes(filterQ));
+      container.innerHTML = list.map(p => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">${getCategoryLabel(p.category)}</span>
+              <span class="text-[11px] font-bold text-orange-600">$${p.priceUsd}</span>
+              ${p.hasFrameOption ? `<span class="text-[10px] text-slate-500">(+$${p.frameExtraUsd} حامل)</span>` : ''}
+              ${p.inStock === false ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100 text-rose-700">نفد</span>` : ''}
+            </div>
+            <h5 class="font-bold text-xs text-slate-900 mt-1 truncate">${p.name}</h5>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="toggleProductStock('${p.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${p.inStock !== false ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${p.inStock !== false ? 'متوفر' : 'غير متوفر'}</button>
+            <button onclick="startEditProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-orange-500 text-white text-[11px] font-bold">تعديل</button>
+            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-600 text-rose-700 hover:text-white text-[11px] font-bold">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleProductStock(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      prod.inStock = prod.inStock === false ? true : false;
+      saveProducts(); renderAdminProductsList(); renderProducts();
+      showToast(`تم تحديث حالة توفر "${prod.name}"`);
+    }
+
+    function deleteProduct(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod || !confirm(`هل أنت متأكد من حذف "${prod.name}"؟`)) return;
+      state.products = state.products.filter(p => p.id !== productId);
+      saveProducts(); renderAdminProductsList(); renderBrandFilters(); renderProducts();
+      showToast('تم حذف المنتج بنجاح');
+    }
+
+    function startEditProduct(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      state.editingProductId = prod.id;
+      document.getElementById('formProductHeading').textContent = `تعديل المنتج: ${prod.name}`;
+      document.getElementById('formSubmitBtn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+      document.getElementById('newProdName').value = prod.name;
+      document.getElementById('newProdCategory').value = prod.category;
+      document.getElementById('newProdBrand').value = prod.brand;
+      document.getElementById('newProdQuality').value = prod.quality;
+      document.getElementById('newProdPrice').value = prod.priceUsd;
+      document.getElementById('newProdHasFrame').checked = Boolean(prod.hasFrameOption);
+      document.getElementById('newProdFrameExtra').value = prod.frameExtraUsd || 3;
+      document.getElementById('newProdWarranty').value = prod.warranty || '';
+      document.getElementById('newProdBadge').value = prod.badge || '';
+      document.getElementById('newProdDesc').value = prod.description || '';
+      switchAdminTab('add');
+    }
+
+    function cancelEditProduct() {
+      state.editingProductId = null;
+      document.getElementById('addProductForm')?.reset();
+      document.getElementById('formProductHeading').textContent = 'إضافة منتج جديد إلى الكتالوج';
+      document.getElementById('formSubmitBtn').textContent = 'حفظ وإضافة للمتجر';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
+    function handleAddOrEditProductSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('newProdName').value.trim();
+      const category = document.getElementById('newProdCategory').value;
+      const brand = document.getElementById('newProdBrand').value.trim() || 'عام';
+      const quality = document.getElementById('newProdQuality').value.trim() || 'STC Grade A';
+      const priceUsd = Number(document.getElementById('newProdPrice').value);
+      const hasFrameOption = document.getElementById('newProdHasFrame').checked;
+      const frameExtraUsd = hasFrameOption ? Number(document.getElementById('newProdFrameExtra').value || 3) : 0;
+      const warrantyInput = document.getElementById('newProdWarranty').value.trim();
+      const badgeInput = document.getElementById('newProdBadge').value.trim();
+      const description = document.getElementById('newProdDesc').value.trim() || 'منتج أصلي مضمون من الحسن ميرولا أورنج للاتصالات والصيانة.';
+
+      if (!name || isNaN(priceUsd) || priceUsd <= 0) { showToast('يرجى إدخال اسم المنتج والسعر بالدولار'); return; }
+
+      const defaultWarranties = {
+        screens: 'فحص قبل التركيب + كفالة تاتش + كفالة كسر أسبوع + تبديل 3 أشهر',
+        batteries: 'كفالة ميرولا أورنج الحقيقية لمدة سنة كاملة (12 شهراً)',
+        tools: 'فحص وتشغيل فوري في المحل',
+        accessories: 'فحص فوري'
+      };
+
+      if (state.editingProductId) {
+        const idx = state.products.findIndex(p => p.id === state.editingProductId);
+        if (idx !== -1) {
+          state.products[idx] = {
+            ...state.products[idx], name, category, brand, quality, priceUsd,
+            hasFrameOption, frameExtraUsd, warranty: warrantyInput || state.products[idx].warranty,
+            badge: badgeInput, description
+          };
+        }
+        showToast(`تم تعديل "${name}" بنجاح`);
+        cancelEditProduct();
+      } else {
+        const newProduct = {
+          id: `custom-${Date.now()}`, name, category, brand, quality,
+          sku: `HMO-${Math.floor(1000 + Math.random() * 9000)}`, priceUsd,
+          frameExtraUsd, hasFrameOption, warranty: warrantyInput || defaultWarranties[category],
+          description, inStock: true, badge: badgeInput || 'جديد'
+        };
+        state.products.unshift(newProduct);
+        state.frameSelections[newProduct.id] = false;
+        e.target.reset();
+        showToast(`تمت إضافة "${name}" إلى المتجر بنجاح`);
+      }
+
+      saveProducts(); renderBrandFilters(); renderProducts(); switchAdminTab('products');
+    }
+
+    function populateAdminSettingsFields() {
+      const cfg = state.storeConfig;
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal('adminExchangeRate', state.exchangeRate);
+      setVal('cfgTopAnnouncement', cfg.topAnnouncement);
+      setVal('cfgStoreSubtitle', cfg.storeSubtitle);
+      setVal('cfgHeroSubtitle', cfg.heroSubtitle);
+      setVal('cfgAddress', cfg.address);
+      setVal('cfgWhatsappPrimary', cfg.whatsappPrimary);
+      setVal('cfgPhonePrimary', cfg.phonePrimary);
+      setVal('cfgPhoneSecondary', cfg.phoneSecondary);
+    }
+
+    function handleSaveStoreSettings(e) {
+      e.preventDefault();
+      const rateVal = Number(document.getElementById('adminExchangeRate')?.value);
+      if (rateVal && rateVal > 0) {
+        state.exchangeRate = rateVal;
+        localStorage.setItem(STORAGE_KEYS.EXCHANGE_RATE, String(rateVal));
+      }
+
+      state.storeConfig = {
+        ...state.storeConfig,
+        topAnnouncement: document.getElementById('cfgTopAnnouncement').value.trim() || DEFAULT_STORE_CONFIG.topAnnouncement,
+        storeSubtitle: document.getElementById('cfgStoreSubtitle').value.trim() || DEFAULT_STORE_CONFIG.storeSubtitle,
+        heroSubtitle: document.getElementById('cfgHeroSubtitle').value.trim() || DEFAULT_STORE_CONFIG.heroSubtitle,
+        address: document.getElementById('cfgAddress').value.trim() || DEFAULT_STORE_CONFIG.address,
+        whatsappPrimary: document.getElementById('cfgWhatsappPrimary').value.trim() || DEFAULT_STORE_CONFIG.whatsappPrimary,
+        phonePrimary: document.getElementById('cfgPhonePrimary').value.trim() || DEFAULT_STORE_CONFIG.phonePrimary,
+        phoneSecondary: document.getElementById('cfgPhoneSecondary').value.trim() || DEFAULT_STORE_CONFIG.phoneSecondary
+      };
+
+      saveStoreConfig(); applyStoreConfigToDOM(); updateCurrencyButtons(); renderProducts(); updateCartUI();
+      showToast('تم حفظ إعدادات المتجر وسعر الصرف بنجاح');
+    }
+
+    function handleChangeAdminPassword(e) {
+      e.preventDefault();
+      const currentPass = document.getElementById('secCurrentPass').value.trim();
+      const newPass = document.getElementById('secNewPass').value.trim();
+      const confirmPass = document.getElementById('secConfirmPass').value.trim();
+      const storedHash = localStorage.getItem(STORAGE_KEYS.ADMIN_PASS_HASH) || DEFAULT_PASS_HASH;
+
+      if (simpleHash(currentPass) !== storedHash) { showToast('كلمة السر الحالية غير صحيحة!'); return; }
+      if (newPass.length < 4) { showToast('يجب أن تتكون كلمة السر الجديدة من 4 أحرف أو أرقام على الأقل'); return; }
+      if (newPass !== confirmPass) { showToast('كلمة السر الجديدة وتأكيدها غير متطابقتين'); return; }
+
+      localStorage.setItem(STORAGE_KEYS.ADMIN_PASS_HASH, simpleHash(newPass));
+      e.target.reset();
+      showToast('تم تغيير كلمة سر لوحة التحكم بنجاح');
+    }
+
+    function exportStoreBackup() {
+      const backup = { version: 2, exportedAt: new Date().toISOString(), exchangeRate: state.exchangeRate, storeConfig: state.storeConfig, products: state.products };
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `alhasan-store-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف النسخة الاحتياطية بنجاح');
+    }
+
+    function importStoreBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (Array.isArray(data.products)) { state.products = data.products; saveProducts(); }
+          if (data.storeConfig) { state.storeConfig = { ...DEFAULT_STORE_CONFIG, ...data.storeConfig }; saveStoreConfig(); applyStoreConfigToDOM(); }
+          if (data.exchangeRate) { state.exchangeRate = Number(data.exchangeRate); localStorage.setItem(STORAGE_KEYS.EXCHANGE_RATE, String(state.exchangeRate)); }
+          updateCurrencyButtons(); renderBrandFilters(); renderProducts(); renderAdminProductsList();
+          showToast('تمت استعادة النسخة الاحتياطية بنجاح');
+        } catch (err) { showToast('ملف النسخة الاحتياطية غير صالح'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetCatalogToDefault() {
+      if (!confirm('هل تريد استعادة قائمة المنتجات الافتراضية؟')) return;
+      localStorage.removeItem(STORAGE_KEYS.PRODUCTS);
+      state.products = [...INITIAL_PRODUCTS];
+      renderBrandFilters(); renderProducts(); renderAdminProductsList();
+      showToast('تمت استعادة المنتجات الافتراضية');
+    }
+
+    function bindEvents() {
+      document.getElementById('searchInput')?.addEventListener('input', (e) => { state.searchQuery = e.target.value; renderProducts(); });
+      document.getElementById('adminLoginForm')?.addEventListener('submit', handleAdminLogin);
+      document.getElementById('addProductForm')?.addEventListener('submit', handleAddOrEditProductSubmit);
+      document.getElementById('storeSettingsForm')?.addEventListener('submit', handleSaveStoreSettings);
+      document.getElementById('changePasswordForm')?.addEventListener('submit', handleChangeAdminPassword);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+      msgEl.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none'), 3000);
+    }
+  </script>
+</body>
+</html>

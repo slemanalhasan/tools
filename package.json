@@ -1,0 +1,13 @@
+{
+  "name": "alhasan-merolla-orange-store",
+  "version": "2.0.0",
+  "description": "تطبيق متجر الحسن ميرولا أورنج للاتصالات والصيانة - حمص",
+  "main": "index.html",
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}
