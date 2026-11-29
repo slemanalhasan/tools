@@ -24,19 +24,56 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Prepare Android Project & Icons
+      - name: Prepare Android Project & App Icon
         run: |
           mkdir -p www
           cp index.html www/index.html
-          rm -f package.json package-lock.json capacitor.config.json
-          npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "الحسن ميرولا أورنج" "com.alhasan.merolla.orange" --web-dir www
+          npm install --no-audit --no-fund
           npx cap add android
-          python3 -c 'import glob,zlib,struct; [open(p,"wb").write(b"\x89PNG\r\n\x1a\n"+(lambda t,d:struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d)&0xffffffff))(b"IHDR",struct.pack(">IIBBBBB",s,s,8,6,0,0,0))+(lambda t,d:struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d)&0xffffffff))(b"IDAT",zlib.compress(b"".join(b"\x00"+b"".join(b"\xf9\x73\x16\xff" if (x-s/2)**2+(y-s*0.46)**2<=(s*0.25)**2 and not (abs(x-s/2)<=s*0.087 and abs(y-s*0.46)<=s*0.143) or (abs(x-s/2)<=s*0.055 and abs(y-s*0.46)<=s*0.105) or (abs(x-s/2)<=s*0.24 and s*0.76<=y<=s*0.80) else (b"\xff\xff\xff\xff" if abs(x-s/2)<=s*0.087 and abs(y-s*0.46)<=s*0.143 else b"\x0f\x17\x2a\xff") for x in range(s)) for y in range(s)),9))+(lambda t,d:struct.pack(">I",len(d))+t+d+struct.pack(">I",zlib.crc32(t+d)&0xffffffff))(b"IEND",b"")) for p in glob.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png") for s in [struct.unpack(">I",open(p,"rb").read(20)[16:20])[0]]]'
+          cat << 'EOF' > make_icons.py
+          import glob, zlib, struct
+
+          def make_png(size, filename):
+              raw = bytearray()
+              cx, cy = size / 2.0, size * 0.46
+              r_outer = size * 0.25
+              pad = size * 0.06
+              border = max(3.0, size * 0.03)
+              pw, ph = r_outer * 0.70, r_outer * 1.15
+              for y in range(size):
+                  raw.append(0)
+                  for x in range(size):
+                      R, G, B, A = 15, 23, 42, 255
+                      if pad <= x <= size - pad and pad <= y <= size - pad:
+                          if x < pad + border or x > size - pad - border or y < pad + border or y > size - pad - border:
+                              R, G, B = 249, 115, 22
+                      dx, dy = x - cx, y - cy
+                      if dx * dx + dy * dy <= r_outer * r_outer:
+                          R, G, B = 249, 115, 22
+                          if abs(dx) <= pw / 2 and abs(dy) <= ph / 2:
+                              R, G, B = 255, 255, 255
+                              if abs(dx) <= pw / 2 - max(2, size * 0.015) and abs(dy) <= ph / 2 - max(2, size * 0.015):
+                                  R, G, B = 15, 23, 42
+                                  if abs(dx) <= pw / 2 - max(4, size * 0.03) and abs(dy) <= ph / 2 - max(6, size * 0.045):
+                                      R, G, B = 251, 146, 60
+                      if abs(x - cx) <= size * 0.24 and size * 0.76 <= y <= size * 0.80:
+                          R, G, B = 249, 115, 22
+                      raw.extend((R, G, B, A))
+
+              def chunk(tag, data):
+                  return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
+
+              ihdr = struct.pack(">IIBBBBB", size, size, 8, 6, 0, 0, 0)
+              png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
+              with open(filename, "wb") as f:
+                  f.write(png)
+
+          for p in glob.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png"):
+              with open(p, "rb") as f:
+                  s = struct.unpack(">I", f.read(24)[16:20])[0]
+              make_png(s, p)
+          EOF
+          python3 make_icons.py
           npx cap sync android
 
       - name: Build Debug APK
