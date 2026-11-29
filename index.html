@@ -210,6 +210,53 @@
 
   <!-- المحتوى الرئيسي والكتالوج -->
   <main id="catalogSection" class="flex-1 max-w-7xl w-full mx-auto px-4 py-7">
+    <!-- صندوق البحث البارز عن المنتجات والموديلات -->
+    <div class="bg-white rounded-2xl border-2 border-orange-500/30 shadow-sm p-3.5 sm:p-4 mb-5">
+      <div class="flex items-center justify-between mb-2">
+        <label for="catalogSearchInput" class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-2">
+          <span class="w-6 h-6 rounded-lg bg-orange-500/15 text-orange-600 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" stroke-width="2.2" />
+              <path d="m21 21-4.3-4.3" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span>البحث السريع عن المنتجات والموديلات</span>
+        </label>
+        <span id="searchStatusBadge" class="text-[11px] font-bold text-slate-400">ابحث بالاسم، الموديل، أو الكود</span>
+      </div>
+
+      <div class="relative flex items-center">
+        <input
+          id="catalogSearchInput"
+          type="text"
+          placeholder="اكتب اسم الجهاز أو القطعة هنا... (مثال: Smart 8، نوت 10 برو، Poco M3، بطارية، مجهر)"
+          class="w-full bg-slate-50 focus:bg-white text-slate-900 placeholder-slate-400 text-xs sm:text-sm font-semibold rounded-xl py-3 pr-10 pl-20 border border-slate-200 focus:outline-none focus:border-orange-500 transition"
+        />
+        <svg class="w-4 h-4 text-orange-500 absolute right-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" stroke-width="2.2" />
+          <path d="m21 21-4.3-4.3" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <button
+          id="clearSearchBtn"
+          type="button"
+          onclick="clearSearchQuery()"
+          class="hidden absolute left-2.5 px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-rose-100 text-slate-700 hover:text-rose-600 text-[11px] font-bold transition cursor-pointer">
+          مسح ✕
+        </button>
+      </div>
+
+      <!-- اختصارات البحث السريع -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-1">
+        <span class="text-[11px] font-bold text-slate-400 shrink-0">بحث سريع:</span>
+        <button type="button" onclick="quickSearch('Smart 8')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-700 text-[11px] font-bold whitespace-nowrap transition">Smart 8</button>
+        <button type="button" onclick="quickSearch('Smart 7')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-700 text-[11px] font-bold whitespace-nowrap transition">Smart 7</button>
+        <button type="button" onclick="quickSearch('Note 10 Pro')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-700 text-[11px] font-bold whitespace-nowrap transition">Note 10 Pro</button>
+        <button type="button" onclick="quickSearch('A920')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-700 text-[11px] font-bold whitespace-nowrap transition">Samsung A920</button>
+        <button type="button" onclick="quickSearch('Poco M3')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-700 text-[11px] font-bold whitespace-nowrap transition">Poco M3</button>
+        <button type="button" onclick="quickSearch('BEST 9X')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-700 text-[11px] font-bold whitespace-nowrap transition">مجهر 9X</button>
+      </div>
+    </div>
+
     <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
         <button data-cat-btn="all" onclick="selectCategory('all')" class="px-4 py-2 rounded-xl text-sm font-bold bg-orange-500 text-white shadow-md shadow-orange-500/20 whitespace-nowrap transition">
@@ -1058,23 +1105,63 @@
       return icons[cat] || icons.screens;
     }
 
+    function normalizeSearchText(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function setSearchQuery(val, sourceId = '') {
+      state.searchQuery = val;
+      const topInp = document.getElementById('searchInput');
+      const catInp = document.getElementById('catalogSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (topInp && sourceId !== 'searchInput') topInp.value = val;
+      if (catInp && sourceId !== 'catalogSearchInput') catInp.value = val;
+      if (clearBtn) clearBtn.classList.toggle('hidden', !val.trim());
+      renderProducts();
+    }
+
+    function clearSearchQuery() {
+      setSearchQuery('');
+      document.getElementById('catalogSearchInput')?.focus();
+    }
+
+    function quickSearch(term) {
+      state.selectedCategory = 'all';
+      state.selectedBrand = 'all';
+      selectCategory('all');
+      renderBrandFilters();
+      setSearchQuery(term);
+    }
+
     function renderProducts() {
       const grid = document.getElementById('productsGrid');
       const countEl = document.getElementById('productsCount');
+      const statusBadge = document.getElementById('searchStatusBadge');
       if (!grid) return;
 
-      const q = state.searchQuery.trim().toLowerCase();
+      const q = normalizeSearchText(state.searchQuery);
+      const qCompact = q.replace(/[\s\-_]/g, '');
       const filtered = state.products.filter(p => {
         const matchCat = state.selectedCategory === 'all' || p.category === state.selectedCategory;
         const matchBrand = state.selectedBrand === 'all' || p.brand === state.selectedBrand;
-        const matchSearch = !q ||
-          p.name.toLowerCase().includes(q) ||
-          p.brand.toLowerCase().includes(q) ||
-          p.sku.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q) ||
-          p.quality.toLowerCase().includes(q);
+        if (!q) return matchCat && matchBrand;
+        const haystack = normalizeSearchText(`${p.name} ${p.brand} ${p.sku} ${p.description} ${p.quality}`);
+        const haystackCompact = haystack.replace(/[\s\-_]/g, '');
+        const matchSearch = haystack.includes(q) || (qCompact.length >= 2 && haystackCompact.includes(qCompact));
         return matchCat && matchBrand && matchSearch;
       });
+
+      if (statusBadge) {
+        statusBadge.textContent = q
+          ? `نتائج البحث: ${filtered.length} منتج`
+          : 'ابحث بالاسم، الموديل، أو الكود';
+      }
 
       if (countEl) countEl.textContent = `عرض ${filtered.length} منتج من أصل ${state.products.length}`;
 
@@ -1152,9 +1239,7 @@
     function resetFilters() {
       state.selectedCategory = 'all';
       state.selectedBrand = 'all';
-      state.searchQuery = '';
-      const searchInput = document.getElementById('searchInput');
-      if (searchInput) searchInput.value = '';
+      setSearchQuery('');
       selectCategory('all');
       renderBrandFilters();
     }
@@ -1574,7 +1659,8 @@
     }
 
     function bindEvents() {
-      document.getElementById('searchInput')?.addEventListener('input', (e) => { state.searchQuery = e.target.value; renderProducts(); });
+      document.getElementById('searchInput')?.addEventListener('input', (e) => { setSearchQuery(e.target.value, 'searchInput'); });
+      document.getElementById('catalogSearchInput')?.addEventListener('input', (e) => { setSearchQuery(e.target.value, 'catalogSearchInput'); });
       document.getElementById('adminLoginForm')?.addEventListener('submit', handleAdminLogin);
       document.getElementById('addProductForm')?.addEventListener('submit', handleAddOrEditProductSubmit);
       document.getElementById('storeSettingsForm')?.addEventListener('submit', handleSaveStoreSettings);
