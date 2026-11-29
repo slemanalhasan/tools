@@ -1,0 +1,70 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare Web Assets & Custom App Icon
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          npm install
+          npx cap add android
+          pip install pillow
+          python3 - << 'EOF'
+          import glob
+          from PIL import Image, ImageDraw
+
+          def make_icon(size):
+              img = Image.new("RGBA", (size, size), (15, 23, 42, 255))
+              draw = ImageDraw.Draw(img)
+              pad = int(size * 0.06)
+              draw.rounded_rectangle([pad, pad, size - pad, size - pad], radius=int(size * 0.22), fill=(15, 23, 42, 255), outline=(249, 115, 22, 255), width=max(3, int(size * 0.03)))
+              cx, cy = size // 2, int(size * 0.46)
+              r = int(size * 0.25)
+              draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(249, 115, 22, 255))
+              pw, ph = int(r * 0.7), int(r * 1.15)
+              draw.rounded_rectangle([cx - pw // 2, cy - ph // 2, cx + pw // 2, cy + ph // 2], radius=max(3, int(size * 0.025)), fill=(15, 23, 42, 255), outline=(255, 255, 255, 255), width=max(2, int(size * 0.015)))
+              return img
+
+          for path in glob.glob("android/app/src/main/res/mipmap-*/ic_launcher*.png"):
+              with Image.open(path) as orig:
+                  w, h = orig.size
+              make_icon(w).save(path, "PNG")
+          EOF
+          npx cap sync android
+
+      - name: Build Debug APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Alhasan-Merolla-Orange-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
