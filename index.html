@@ -85,8 +85,8 @@
   <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white shadow-lg border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 py-3">
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <!-- الشعار والاسم -->
-        <a href="#" class="flex items-center gap-3">
+        <!-- الشعار والاسم (5 ضغطات متتالية تفتح لوحة الإدارة للمالك فقط) -->
+        <div onclick="handleSecretLogoTap()" role="button" tabindex="0" class="flex items-center gap-3 cursor-pointer select-none">
           <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-orange-500/25 shrink-0">
             <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <rect x="6" y="2" width="12" height="20" rx="2.5" stroke-width="2.2" />
@@ -100,7 +100,7 @@
             </h1>
             <p id="domStoreSubtitle" class="text-[11px] text-slate-400 font-semibold">للاتصالات والصيانة وقطع التبديل • حمص</p>
           </div>
-        </a>
+        </div>
 
         <!-- شريط البحث الفوري -->
         <div class="order-3 md:order-2 w-full md:flex-1 md:max-w-md">
@@ -129,9 +129,10 @@
           </button>
 
           <button
+            id="headerAdminBtn"
             onclick="openAdminGate()"
-            title="لوحة التحكم المحمية بكلمة سر"
-            class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
+            title="لوحة التحكم (تظهر على جهاز المالك فقط)"
+            class="hidden px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-orange-500/40 text-slate-200 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer">
             <svg class="w-4 h-4 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <rect x="3" y="11" width="18" height="11" rx="2" stroke-width="2" />
               <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-width="2" />
@@ -438,26 +439,32 @@
     </div>
   </div>
 
-  <!-- نافذة لوحة التحكم الكاملة -->
+  <!-- نافذة لوحة التحكم الكاملة (تقفل تلقائياً عند الخروج) -->
   <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div onclick="closeAdminModal()" class="fixed inset-0 bg-slate-950/80"></div>
     <div class="relative z-10 bg-white rounded-2xl max-w-2xl w-full p-4 sm:p-6 shadow-2xl max-h-[92vh] flex flex-col">
-      <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-3">
         <div>
           <h3 class="font-black text-base sm:text-lg text-slate-900">لوحة تحكم المتجر والتطبيق</h3>
-          <p class="text-[11px] text-slate-500">تعديل المنتجات، الأسعار، بيانات المحل، وكلمة السر</p>
+          <p class="text-[11px] text-slate-500">تقفل اللوحة تلقائياً فور الخروج منها • المزامنة تحدث كل نسخ الزبائن</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold">قفل / خروج</button>
-          <button onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="toggleAdminBtnVisibilityHeader" onclick="toggleAdminButtonVisibility()" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-orange-100 text-slate-700 hover:text-orange-700 text-[11px] font-bold transition">
+            إظهار زر الإدارة هنا
+          </button>
+          <button type="button" onclick="syncToCloudNow(true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+            مزامنة الكل ☁️
+          </button>
+          <button type="button" onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold" title="إغلاق وقفل اللوحة">✕</button>
         </div>
       </div>
 
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-3 border-b border-slate-100">
         <button id="tabBtn-products" onclick="switchAdminTab('products')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-500 text-white">المنتجات والأسعار</button>
         <button id="tabBtn-add" onclick="switchAdminTab('add')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">+ إضافة / تعديل منتج</button>
+        <button id="tabBtn-sync" onclick="switchAdminTab('sync')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">تحديث كل النسخ ☁️</button>
         <button id="tabBtn-settings" onclick="switchAdminTab('settings')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">إعدادات المحل والصرف</button>
-        <button id="tabBtn-security" onclick="switchAdminTab('security')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">تغيير كلمة السر</button>
+        <button id="tabBtn-security" onclick="switchAdminTab('security')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">كلمة السر والإخفاء</button>
       </div>
 
       <div class="overflow-y-auto flex-1 pr-1">
@@ -599,11 +606,70 @@
           </form>
         </div>
 
-        <!-- تبويب تغيير كلمة السر -->
-        <div id="tabPanel-security" class="hidden">
-          <form id="changePasswordForm" class="space-y-3 max-w-md mx-auto py-2">
-            <h4 class="text-sm font-extrabold text-slate-900">تغيير كلمة سر لوحة التحكم</h4>
-            <p class="text-xs text-slate-500">يُنصح بتغيير كلمة السر الافتراضية (1234) لحماية الأسعار وإعدادات المتجر.</p>
+        <!-- تبويب المزامنة السحابية لتحديث كلمة السر والأسعار على كل هواتف الزبائن -->
+        <div id="tabPanel-sync" class="hidden space-y-4">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+            <h4 class="text-xs sm:text-sm font-extrabold text-emerald-900 mb-1">مزامنة التعديلات مع جميع نسخ التطبيق عند الزبائن</h4>
+            <p class="text-[11px] text-emerald-800 leading-relaxed">
+              عند ربط المستودع برمز GitHub مرة واحدة، أي تغيير تقوم به في <strong>كلمة السر</strong> أو <strong>الأسعار</strong> أو <strong>المنتجات</strong> سيتم إرساله تلقائياً ليصل إلى جميع هواتف الزبائن فور فتحهم التطبيق.
+            </p>
+          </div>
+
+          <form id="cloudSyncForm" class="space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">اسم حساب GitHub</label>
+                <input id="syncGhOwner" type="text" dir="ltr" value="slemanalhasan" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">اسم المستودع (Repository)</label>
+                <input id="syncGhRepo" type="text" dir="ltr" value="tools" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">رمز الوصول الشخصي (GitHub Token) - يُحفظ على هاتفك فقط *</label>
+              <input id="syncGhToken" type="password" dir="ltr" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-300 focus:border-orange-500 focus:outline-none" />
+              <p class="text-[10px] text-slate-500 mt-1">لإنشاء الرمز: GitHub ← Settings ← Developer settings ← Personal access tokens ← Tokens (classic) ← فعّل خيار repo.</p>
+            </div>
+
+            <div id="cloudSyncStatusBox" class="text-xs font-bold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              حالة المزامنة: بانتظار حفظ الرمز أو النشر اليدوي
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="downloadStoreDataJson()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+                تنزيل ملف store-data.json يدوياً
+              </button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md">
+                حفظ الرمز ومزامنة كل النسخ الآن
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- تبويب كلمة السر وإخفاء لوحة التحكم -->
+        <div id="tabPanel-security" class="hidden space-y-5">
+          <!-- التحكم بإظهار / إخفاء زر لوحة التحكم على هذا الجهاز فقط -->
+          <div class="bg-slate-900 text-white rounded-2xl p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h4 class="text-xs sm:text-sm font-extrabold text-orange-400">إظهار / إخفاء زر لوحة التحكم على هذا الجهاز</h4>
+                <p class="text-[11px] text-slate-300 leading-relaxed mt-0.5">
+                  في نسخ الزبائن يكون زر لوحة التحكم <strong>مخفياً تماماً</strong>. على جهازك الأساسي يمكنك إظهاره أو إخفاؤه من هنا، وعند إخفائه يمكنك فتح الإدارة دائماً بالضغط <strong>5 مرات متتالية</strong> على شعار «الحسن ميرولا أورنج» في الأعلى.
+                </p>
+              </div>
+            </div>
+            <div class="pt-1">
+              <button type="button" id="toggleAdminBtnVisibilityPanel" onclick="toggleAdminButtonVisibility()" class="w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs transition cursor-pointer">
+                تبديل ظهور زر لوحة التحكم
+              </button>
+            </div>
+          </div>
+
+          <form id="changePasswordForm" class="space-y-3 max-w-md mx-auto">
+            <h4 class="text-sm font-extrabold text-slate-900">تغيير كلمة سر لوحة التحكم (لكل النسخ)</h4>
+            <p class="text-xs text-slate-500">عند تغيير كلمة السر هنا ومزامنتها، تتحدث تلقائياً على جميع هواتف الزبائن وتتوقف كلمة السر القديمة.</p>
 
             <div>
               <label class="block text-xs font-bold text-slate-700 mb-1">كلمة السر الحالية *</label>
@@ -622,7 +688,7 @@
 
             <div class="pt-2 flex items-center justify-between">
               <button type="button" onclick="resetCatalogToDefault()" class="text-xs text-rose-600 hover:underline">استعادة المنتجات الافتراضية</button>
-              <button type="submit" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md">تحديث كلمة السر</button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-xs shadow-md">تحديث كلمة السر ومزامنتها</button>
             </div>
           </form>
         </div>
@@ -956,14 +1022,24 @@
       editingProductId: null
     };
 
+    const LOCAL_OWNER_KEYS = {
+      SHOW_ADMIN_BTN: 'hasan_merolla_owner_show_btn_v3',
+      GH_OWNER: 'hasan_merolla_gh_owner_v3',
+      GH_REPO: 'hasan_merolla_gh_repo_v3',
+      GH_TOKEN: 'hasan_merolla_gh_token_v3',
+      LAST_SYNC: 'hasan_merolla_last_sync_v3'
+    };
+
     document.addEventListener('DOMContentLoaded', () => {
       loadState();
+      applyAdminButtonVisibilityUI();
       applyStoreConfigToDOM();
       renderBrandFilters();
       renderProducts();
       updateCartUI();
       updateCurrencyButtons();
       bindEvents();
+      pullCloudStoreData(false);
     });
 
     function loadState() {
@@ -1384,19 +1460,225 @@
       navigator.clipboard.writeText(document.getElementById('receiptContent')?.textContent || '').then(() => showToast('تم نسخ الفاتورة إلى الحافظة'));
     }
 
-    // لوحة التحكم المحمية بكلمة سر
-    function openAdminGate() {
-      if (state.isAdminAuthenticated) openAdminDashboard();
-      else {
-        const passInput = document.getElementById('adminLoginPassword');
-        if (passInput) passInput.value = '';
-        document.getElementById('adminLoginError')?.classList.add('hidden');
-        document.getElementById('adminLoginModal')?.classList.remove('hidden');
-        setTimeout(() => passInput?.focus(), 100);
+    // =========================================================================
+    // لوحة التحكم المحمية بكلمة سر + الإخفاء على نسخ الزبائن + القفل التلقائي + المزامنة السحابية
+    // =========================================================================
+
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+
+    function handleSecretLogoTap() {
+      logoTapCount += 1;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        logoTapCount = 0;
+        openAdminGate();
+        return;
+      }
+      if (logoTapCount >= 3) {
+        showToast(`اضغط ${5 - logoTapCount} مرات إضافية لفتح الإدارة`);
+      }
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1600);
+    }
+
+    function isAdminButtonVisibleLocally() {
+      return localStorage.getItem(LOCAL_OWNER_KEYS.SHOW_ADMIN_BTN) === 'true';
+    }
+
+    function applyAdminButtonVisibilityUI() {
+      const visible = isAdminButtonVisibleLocally();
+      const headerBtn = document.getElementById('headerAdminBtn');
+      const toggleHeader = document.getElementById('toggleAdminBtnVisibilityHeader');
+      const togglePanel = document.getElementById('toggleAdminBtnVisibilityPanel');
+
+      if (headerBtn) {
+        headerBtn.classList.toggle('hidden', !visible);
+      }
+      if (toggleHeader) {
+        toggleHeader.textContent = visible ? 'إخفاء زر الإدارة 👁️‍🗨️' : 'إظهار زر الإدارة هنا';
+      }
+      if (togglePanel) {
+        togglePanel.textContent = visible
+          ? 'زر لوحة التحكم ظاهر حالياً على هذا الجهاز — اضغط لإخفائه'
+          : 'زر لوحة التحكم مخفي حالياً — اضغط لإظهاره على جهازك الأساسي';
       }
     }
 
-    function closeAdminLoginModal() { document.getElementById('adminLoginModal')?.classList.add('hidden'); }
+    function toggleAdminButtonVisibility() {
+      const next = !isAdminButtonVisibleLocally();
+      localStorage.setItem(LOCAL_OWNER_KEYS.SHOW_ADMIN_BTN, next ? 'true' : 'false');
+      applyAdminButtonVisibilityUI();
+      showToast(next
+        ? 'تم إظهار زر لوحة التحكم في أعلى الشاشة على جهازك هذا فقط'
+        : 'تم إخفاء زر لوحة التحكم من الواجهة (اضغط على الشعار 5 مرات لفتحها مستقبلاً)'
+      );
+    }
+
+    // سحب التحديثات السحابية (كلمة السر الجديدة + الأسعار + المنتجات) تلقائياً لكل نسخ الزبائن
+    async function pullCloudStoreData(showFeedback = false) {
+      const owner = localStorage.getItem(LOCAL_OWNER_KEYS.GH_OWNER) || 'slemanalhasan';
+      const repo = localStorage.getItem(LOCAL_OWNER_KEYS.GH_REPO) || 'tools';
+      const rawUrl = `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/main/store-data.json?t=${Date.now()}`;
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 6500);
+        const res = await fetch(rawUrl, { cache: 'no-store', signal: controller.signal });
+        clearTimeout(timeoutId);
+
+        if (!res.ok) return false;
+        const data = await res.json();
+
+        if (data && typeof data === 'object') {
+          if (data.adminPassHash && typeof data.adminPassHash === 'string') {
+            localStorage.setItem(STORAGE_KEYS.ADMIN_PASS_HASH, data.adminPassHash);
+          }
+          if (data.exchangeRate && Number(data.exchangeRate) > 0) {
+            state.exchangeRate = Number(data.exchangeRate);
+            localStorage.setItem(STORAGE_KEYS.EXCHANGE_RATE, String(state.exchangeRate));
+          }
+          if (data.storeConfig && typeof data.storeConfig === 'object') {
+            state.storeConfig = { ...DEFAULT_STORE_CONFIG, ...data.storeConfig };
+            saveStoreConfig();
+            applyStoreConfigToDOM();
+          }
+          if (Array.isArray(data.products) && data.products.length > 0) {
+            state.products = data.products;
+            saveProducts();
+            state.products.forEach(p => {
+              if (state.frameSelections[p.id] === undefined) state.frameSelections[p.id] = false;
+            });
+          }
+
+          updateCurrencyButtons();
+          renderBrandFilters();
+          renderProducts();
+          updateCartUI();
+          if (showFeedback) showToast('تم تحديث البيانات من السحابة بنجاح');
+          return true;
+        }
+      } catch (e) {
+        // العمل بدون إنترنت من النسخة المحفوظة محلياً
+      }
+      return false;
+    }
+
+    function buildCloudPayloadObject() {
+      return {
+        version: 3,
+        updatedAt: new Date().toISOString(),
+        adminPassHash: localStorage.getItem(STORAGE_KEYS.ADMIN_PASS_HASH) || DEFAULT_PASS_HASH,
+        exchangeRate: state.exchangeRate,
+        storeConfig: state.storeConfig,
+        products: state.products
+      };
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    // رفع التحديثات إلى مستودع GitHub ليصل فوراً لجميع هواتف الزبائن
+    async function syncToCloudNow(manualClick = false) {
+      const owner = (document.getElementById('syncGhOwner')?.value || localStorage.getItem(LOCAL_OWNER_KEYS.GH_OWNER) || 'slemanalhasan').trim();
+      const repo = (document.getElementById('syncGhRepo')?.value || localStorage.getItem(LOCAL_OWNER_KEYS.GH_REPO) || 'tools').trim();
+      const token = (document.getElementById('syncGhToken')?.value || localStorage.getItem(LOCAL_OWNER_KEYS.GH_TOKEN) || '').trim();
+      const statusBox = document.getElementById('cloudSyncStatusBox');
+
+      if (!token) {
+        if (manualClick) {
+          switchAdminTab('sync');
+          showToast('أدخل رمز GitHub Token أولاً لتفعيل المزامنة مع هواتف الزبائن');
+        }
+        return false;
+      }
+
+      if (statusBox) statusBox.textContent = 'جاري إرسال التحديثات إلى جميع نسخ التطبيق... ⏳';
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/store-data.json`;
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        let sha = undefined;
+        const getRes = await fetch(`${apiUrl}?t=${Date.now()}`, { headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          sha = existing.sha;
+        }
+
+        const payloadJson = JSON.stringify(buildCloudPayloadObject(), null, 2);
+        const body = {
+          message: 'تحديث بيانات المتجر وكلمة السر من لوحة التحكم',
+          content: utf8ToBase64(payloadJson),
+          branch: 'main'
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        const nowLabel = new Date().toLocaleTimeString('ar-SY');
+        localStorage.setItem(LOCAL_OWNER_KEYS.LAST_SYNC, nowLabel);
+        if (statusBox) {
+          statusBox.textContent = `تمت المزامنة بنجاح مع جميع هواتف الزبائن ✅ (${nowLabel})`;
+        }
+        showToast('تمت مزامنة كلمة السر والأسعار مع جميع النسخ بنجاح ✅');
+        return true;
+      } catch (err) {
+        if (statusBox) {
+          statusBox.textContent = `تعذرت المزامنة التلقائية: ${err.message}`;
+        }
+        if (manualClick) {
+          showToast(`فشلت المزامنة: ${err.message}`);
+        }
+        return false;
+      }
+    }
+
+    function downloadStoreDataJson() {
+      const payload = JSON.stringify(buildCloudPayloadObject(), null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'store-data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تنزيل store-data.json — ارفعه إلى مستودع GitHub لتحديث كل النسخ');
+    }
+
+    async function openAdminGate() {
+      // جلب أحدث كلمة سر من السحابة قبل التحقق حتى لا تعمل كلمة السر القديمة
+      await pullCloudStoreData(false);
+
+      // إجبار القفل دائماً قبل الفتح لضمان طلب كلمة السر في كل مرة
+      state.isAdminAuthenticated = false;
+      const passInput = document.getElementById('adminLoginPassword');
+      if (passInput) passInput.value = '';
+      document.getElementById('adminLoginError')?.classList.add('hidden');
+      document.getElementById('adminLoginModal')?.classList.remove('hidden');
+      setTimeout(() => passInput?.focus(), 100);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('adminLoginModal')?.classList.add('hidden');
+    }
+
     function toggleLoginPassVisibility() {
       const inp = document.getElementById('adminLoginPassword');
       if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
@@ -1414,7 +1696,7 @@
         state.isAdminAuthenticated = true;
         closeAdminLoginModal();
         openAdminDashboard();
-        showToast('تم تسجيل الدخول إلى لوحة التحكم بنجاح');
+        showToast('تم فتح لوحة التحكم بنجاح');
       } else {
         errEl?.classList.remove('hidden');
         box?.classList.remove('shake-error');
@@ -1423,38 +1705,113 @@
       }
     }
 
-    function logoutAdmin() {
-      state.isAdminAuthenticated = false;
-      closeAdminModal();
-      showToast('تم قفل لوحة التحكم وتسجيل الخروج');
-    }
-
     function openAdminDashboard() {
+      if (!state.isAdminAuthenticated) {
+        openAdminGate();
+        return;
+      }
       state.editingProductId = null;
+      applyAdminButtonVisibilityUI();
+      populateAdminSettingsFields();
+      populateCloudSyncFields();
       document.getElementById('adminModal')?.classList.remove('hidden');
       switchAdminTab('products');
-      populateAdminSettingsFields();
+
+      // دعم زر الرجوع في أندرويد لإغلاق وقفل لوحة التحكم تلقائياً
+      try {
+        history.pushState({ adminOpen: true }, '');
+      } catch (e) {}
     }
 
-    function closeAdminModal() { document.getElementById('adminModal')?.classList.add('hidden'); }
+    // قفل تلقائي فوري للوحة التحكم عند إغلاقها بأي طريقة
+    function closeAdminModal() {
+      const modal = document.getElementById('adminModal');
+      const wasOpen = modal && !modal.classList.contains('hidden');
+      state.isAdminAuthenticated = false;
+      state.editingProductId = null;
+      if (modal) modal.classList.add('hidden');
+      if (wasOpen) {
+        showToast('تم قفل لوحة التحكم تلقائياً 🔒');
+      }
+    }
+
+    function logoutAdmin() {
+      closeAdminModal();
+    }
+
+    // قفل لوحة التحكم تلقائياً عند الخروج من التطبيق أو إطفاء الشاشة أو الضغط على زر الرجوع
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && state.isAdminAuthenticated) {
+        closeAdminModal();
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      if (state.isAdminAuthenticated) {
+        closeAdminModal();
+      }
+    });
+
+    window.addEventListener('popstate', () => {
+      if (state.isAdminAuthenticated) {
+        closeAdminModal();
+      }
+    });
 
     function switchAdminTab(tab) {
+      if (!state.isAdminAuthenticated) {
+        closeAdminModal();
+        return;
+      }
       state.activeAdminTab = tab;
-      ['products', 'add', 'settings', 'security'].forEach(t => {
+      ['products', 'add', 'sync', 'settings', 'security'].forEach(t => {
         const btn = document.getElementById(`tabBtn-${t}`);
         const panel = document.getElementById(`tabPanel-${t}`);
         if (btn) btn.className = t === tab ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-orange-500 text-white shadow-sm whitespace-nowrap transition' : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 whitespace-nowrap transition';
         if (panel) panel.classList.toggle('hidden', t !== tab);
       });
       if (tab === 'products') renderAdminProductsList();
+      if (tab === 'sync') populateCloudSyncFields();
+      if (tab === 'security') applyAdminButtonVisibilityUI();
+    }
+
+    function populateCloudSyncFields() {
+      const ownerInp = document.getElementById('syncGhOwner');
+      const repoInp = document.getElementById('syncGhRepo');
+      const tokenInp = document.getElementById('syncGhToken');
+      const statusBox = document.getElementById('cloudSyncStatusBox');
+      if (ownerInp) ownerInp.value = localStorage.getItem(LOCAL_OWNER_KEYS.GH_OWNER) || 'slemanalhasan';
+      if (repoInp) repoInp.value = localStorage.getItem(LOCAL_OWNER_KEYS.GH_REPO) || 'tools';
+      if (tokenInp) tokenInp.value = localStorage.getItem(LOCAL_OWNER_KEYS.GH_TOKEN) || '';
+      const last = localStorage.getItem(LOCAL_OWNER_KEYS.LAST_SYNC);
+      if (statusBox && last) {
+        statusBox.textContent = `آخر مزامنة ناجحة مع هواتف الزبائن: ${last} ✅`;
+      }
+    }
+
+    async function handleSaveCloudSyncSettings(e) {
+      e.preventDefault();
+      const owner = document.getElementById('syncGhOwner').value.trim() || 'slemanalhasan';
+      const repo = document.getElementById('syncGhRepo').value.trim() || 'tools';
+      const token = document.getElementById('syncGhToken').value.trim();
+
+      localStorage.setItem(LOCAL_OWNER_KEYS.GH_OWNER, owner);
+      localStorage.setItem(LOCAL_OWNER_KEYS.GH_REPO, repo);
+      if (token) {
+        localStorage.setItem(LOCAL_OWNER_KEYS.GH_TOKEN, token);
+      } else {
+        localStorage.removeItem(LOCAL_OWNER_KEYS.GH_TOKEN);
+      }
+
+      await syncToCloudNow(true);
     }
 
     function renderAdminProductsList() {
       const container = document.getElementById('adminProductsList');
-      const filterQ = (document.getElementById('adminProductSearch')?.value || '').trim().toLowerCase();
+      const filterQ = normalizeSearchText(document.getElementById('adminProductSearch')?.value || '');
       if (!container) return;
 
-      const list = state.products.filter(p => !filterQ || p.name.toLowerCase().includes(filterQ) || p.brand.toLowerCase().includes(filterQ) || p.sku.toLowerCase().includes(filterQ));
+      const list = state.products.filter(p => !filterQ || normalizeSearchText(`${p.name} ${p.brand} ${p.sku}`).includes(filterQ));
       container.innerHTML = list.map(p => `
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
           <div class="min-w-0 flex-1">
@@ -1475,20 +1832,22 @@
       `).join('');
     }
 
-    function toggleProductStock(productId) {
+    async function toggleProductStock(productId) {
       const prod = state.products.find(p => p.id === productId);
       if (!prod) return;
       prod.inStock = prod.inStock === false ? true : false;
       saveProducts(); renderAdminProductsList(); renderProducts();
       showToast(`تم تحديث حالة توفر "${prod.name}"`);
+      await syncToCloudNow(false);
     }
 
-    function deleteProduct(productId) {
+    async function deleteProduct(productId) {
       const prod = state.products.find(p => p.id === productId);
       if (!prod || !confirm(`هل أنت متأكد من حذف "${prod.name}"؟`)) return;
       state.products = state.products.filter(p => p.id !== productId);
       saveProducts(); renderAdminProductsList(); renderBrandFilters(); renderProducts();
       showToast('تم حذف المنتج بنجاح');
+      await syncToCloudNow(false);
     }
 
     function startEditProduct(productId) {
@@ -1496,7 +1855,7 @@
       if (!prod) return;
       state.editingProductId = prod.id;
       document.getElementById('formProductHeading').textContent = `تعديل المنتج: ${prod.name}`;
-      document.getElementById('formSubmitBtn').textContent = 'حفظ التعديلات';
+      document.getElementById('formSubmitBtn').textContent = 'حفظ التعديلات ومزامنتها';
       document.getElementById('cancelEditBtn').classList.remove('hidden');
 
       document.getElementById('newProdName').value = prod.name;
@@ -1520,7 +1879,7 @@
       document.getElementById('cancelEditBtn').classList.add('hidden');
     }
 
-    function handleAddOrEditProductSubmit(e) {
+    async function handleAddOrEditProductSubmit(e) {
       e.preventDefault();
       const name = document.getElementById('newProdName').value.trim();
       const category = document.getElementById('newProdCategory').value;
@@ -1567,6 +1926,7 @@
       }
 
       saveProducts(); renderBrandFilters(); renderProducts(); switchAdminTab('products');
+      await syncToCloudNow(false);
     }
 
     function populateAdminSettingsFields() {
@@ -1582,7 +1942,7 @@
       setVal('cfgPhoneSecondary', cfg.phoneSecondary);
     }
 
-    function handleSaveStoreSettings(e) {
+    async function handleSaveStoreSettings(e) {
       e.preventDefault();
       const rateVal = Number(document.getElementById('adminExchangeRate')?.value);
       if (rateVal && rateVal > 0) {
@@ -1603,9 +1963,10 @@
 
       saveStoreConfig(); applyStoreConfigToDOM(); updateCurrencyButtons(); renderProducts(); updateCartUI();
       showToast('تم حفظ إعدادات المتجر وسعر الصرف بنجاح');
+      await syncToCloudNow(false);
     }
 
-    function handleChangeAdminPassword(e) {
+    async function handleChangeAdminPassword(e) {
       e.preventDefault();
       const currentPass = document.getElementById('secCurrentPass').value.trim();
       const newPass = document.getElementById('secNewPass').value.trim();
@@ -1618,11 +1979,16 @@
 
       localStorage.setItem(STORAGE_KEYS.ADMIN_PASS_HASH, simpleHash(newPass));
       e.target.reset();
-      showToast('تم تغيير كلمة سر لوحة التحكم بنجاح');
+      showToast('تم تحديث كلمة السر محلياً — جاري مزامنتها مع جميع النسخ...');
+      const synced = await syncToCloudNow(false);
+      if (!synced) {
+        switchAdminTab('sync');
+        showToast('تم حفظ كلمة السر! أضف GitHub Token أو ارفع store-data.json لتعميمها على كل هواتف الزبائن');
+      }
     }
 
     function exportStoreBackup() {
-      const backup = { version: 2, exportedAt: new Date().toISOString(), exchangeRate: state.exchangeRate, storeConfig: state.storeConfig, products: state.products };
+      const backup = buildCloudPayloadObject();
       const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1633,29 +1999,34 @@
       showToast('تم تصدير ملف النسخة الاحتياطية بنجاح');
     }
 
-    function importStoreBackup(event) {
+    async function importStoreBackup(event) {
       const file = event.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = (e) => {
+      reader.onload = async (e) => {
         try {
           const data = JSON.parse(e.target.result);
+          if (data.adminPassHash) {
+            localStorage.setItem(STORAGE_KEYS.ADMIN_PASS_HASH, data.adminPassHash);
+          }
           if (Array.isArray(data.products)) { state.products = data.products; saveProducts(); }
           if (data.storeConfig) { state.storeConfig = { ...DEFAULT_STORE_CONFIG, ...data.storeConfig }; saveStoreConfig(); applyStoreConfigToDOM(); }
           if (data.exchangeRate) { state.exchangeRate = Number(data.exchangeRate); localStorage.setItem(STORAGE_KEYS.EXCHANGE_RATE, String(state.exchangeRate)); }
           updateCurrencyButtons(); renderBrandFilters(); renderProducts(); renderAdminProductsList();
           showToast('تمت استعادة النسخة الاحتياطية بنجاح');
+          await syncToCloudNow(false);
         } catch (err) { showToast('ملف النسخة الاحتياطية غير صالح'); }
       };
       reader.readAsText(file);
     }
 
-    function resetCatalogToDefault() {
+    async function resetCatalogToDefault() {
       if (!confirm('هل تريد استعادة قائمة المنتجات الافتراضية؟')) return;
       localStorage.removeItem(STORAGE_KEYS.PRODUCTS);
       state.products = [...INITIAL_PRODUCTS];
       renderBrandFilters(); renderProducts(); renderAdminProductsList();
       showToast('تمت استعادة المنتجات الافتراضية');
+      await syncToCloudNow(false);
     }
 
     function bindEvents() {
@@ -1665,6 +2036,7 @@
       document.getElementById('addProductForm')?.addEventListener('submit', handleAddOrEditProductSubmit);
       document.getElementById('storeSettingsForm')?.addEventListener('submit', handleSaveStoreSettings);
       document.getElementById('changePasswordForm')?.addEventListener('submit', handleChangeAdminPassword);
+      document.getElementById('cloudSyncForm')?.addEventListener('submit', handleSaveCloudSyncSettings);
     }
 
     function showToast(message) {
@@ -1674,7 +2046,7 @@
       msgEl.textContent = message;
       toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none'), 3000);
+      window.__toastTimer = setTimeout(() => toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none'), 3200);
     }
   </script>
 </body>
