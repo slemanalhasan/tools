@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-11-30T06:18:34.757Z",
+  "updatedAt": "2026-11-30T06:19:04.742Z",
   "adminPassHash": "HMO_d1cf1c9b",
   "exchangeRate": 13500,
   "storeConfig": {
@@ -19,7 +19,7 @@
       "name": "Infinix Tecno SPARK GO 2023  Tecno POP 7  Tecno POP 7 PRO 2023  infinix SMART 7 HD  infinix SMART 7  Tecno SPARK 10  • Tecno SPARK 10C  itel A50  itel A50s  itel A60  itel A90  itel A60s  itel A70  itel A05s  itel P40  infinix Hot 30i  infinix SMART 7 Plus  itel S23  itel P55 5G  itel POWER 55  ZTE Blade A34 4G  ZTE Blade A54 4G  itel Zeno 10  itel Zeno 20  itel Zeno 20 MAX  HMD Aura  Benco V90 Plus  VILLAON V30",
       "category": "screens",
       "brand": "Infinix/Tecno",
-      "quality": "MECANICO",
+      "quality": "MECANICO/AMP",
       "sku": "HMO-6587",
       "priceUsd": 9,
       "frameExtraUsd": 0,
