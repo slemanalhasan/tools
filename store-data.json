@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-11-29T19:57:32.485Z",
+  "updatedAt": "2026-11-30T05:44:15.696Z",
   "adminPassHash": "HMO_d1cf1c9b",
   "exchangeRate": 13500,
   "storeConfig": {
@@ -14,6 +14,21 @@
     "topAnnouncement": "توصيل مجاني داخل مدينة حمص لطلبات الشاشات والبطاريات • جملة ومفرق"
   },
   "products": [
+    {
+      "id": "custom-1796017454537",
+      "name": "Infinix Tecno SPARK GO 2023  Tecno POP 7  Tecno POP 7 PRO 2023  infinix SMART 7 HD  infinix SMART 7  Tecno SPARK 10  • Tecno SPARK 10C  itel A50  itel A50s  itel A60  itel A90  itel A60s  itel A70  itel A05s  itel P40  infinix Hot 30i  infinix SMART 7 Plus  itel S23  itel P55 5G  itel POWER 55  ZTE Blade A34 4G  ZTE Blade A54 4G  itel Zeno 10  itel Zeno 20  itel Zeno 20 MAX  HMD Aura  Benco V90 Plus  VILLAON V30",
+      "category": "screens",
+      "brand": "Infinix/Tecno",
+      "quality": "MECANICO",
+      "sku": "HMO-6587",
+      "priceUsd": 9,
+      "frameExtraUsd": 0,
+      "hasFrameOption": false,
+      "warranty": "كفالة بعد التركيب",
+      "description": "منتج أصلي مضمون من الحسن ميرولا أورنج للاتصالات والصيانة.",
+      "inStock": true,
+      "badge": "كفالة مركز الحسن"
+    },
     {
       "id": "scr-infinix-smart8",
       "name": "شاشة Infinix Smart 8 أصلية (STC)",
