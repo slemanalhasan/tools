@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updatedAt": "2026-12-01T15:40:00.000Z",
+  "updatedAt": "2026-12-01T15:50:00.000Z",
   "exchangeRate": 13500,
   "adminPassHash": "HMO_7c78c98f",
   "storeConfig": {
@@ -25,7 +25,7 @@
     {
       "id": "scr-inf-smart7-full",
       "name": "شاشة Infinix Smart 7 / Smart 6 / Hot 10i / Hot 11 Play / Tecno Pop 7 / Spark 7-10 / Itel A60 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "stc",
       "sku": "SCR-INF-SM7-ALL",
@@ -40,7 +40,7 @@
     {
       "id": "scr-inf-smart8-full",
       "name": "شاشة Infinix Smart 8 / Hot 40i / Tecno Spark 20 / Spark 20C / Pop 8 / Itel A70 / S23 / P55 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "stc",
       "sku": "SCR-INF-SM8-ALL",
@@ -55,7 +55,7 @@
     {
       "id": "scr-inf-smart9-full",
       "name": "شاشة Infinix Smart 9 / Hot 50i / Tecno Spark 30C / Pop 9 / Itel A80 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "stc",
       "sku": "SCR-INF-SM9-ALL",
@@ -70,7 +70,7 @@
     {
       "id": "scr-inf-smart5-full",
       "name": "شاشة Infinix Smart 5 / Hot 10 Lite / Tecno Spark 6 Go / Pop 4 Pro / Itel Vision 1 Pro (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "stc",
       "sku": "SCR-INF-SM5-ALL",
@@ -85,7 +85,7 @@
     {
       "id": "scr-inf-hot9-full",
       "name": "شاشة Infinix Hot 9 / Hot 9 Play / Hot 10 / Hot 10 Play / Note 7 Lite / Tecno Spark 5 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "stc",
       "sku": "SCR-INF-H10-ALL",
@@ -100,7 +100,7 @@
     {
       "id": "scr-inf-hot12-full",
       "name": "شاشة Infinix Hot 12 / Hot 12 Play / Hot 11s / Tecno Spark 8P / Spark 9 Pro / Camon 17 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "stc",
       "sku": "SCR-INF-H12-ALL",
@@ -115,7 +115,7 @@
     {
       "id": "scr-inf-hot20-full",
       "name": "شاشة Infinix Hot 20 / Hot 30 / Note 12 G96 / Tecno Spark 10 Pro / Camon 19 / Camon 20 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "stc",
       "sku": "SCR-INF-H30-ALL",
@@ -130,7 +130,7 @@
     {
       "id": "scr-inf-hot40-full",
       "name": "شاشة Infinix Hot 40 / Hot 40 Pro / Note 30 / Tecno Spark 20 Pro / Pova 5 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "stc",
       "sku": "SCR-INF-H40-ALL",
@@ -145,7 +145,7 @@
     {
       "id": "scr-inf-note30pro-full",
       "name": "شاشة Infinix Note 30 Pro / Note 40 / Note 40 Pro / Tecno Camon 20 Pro / Camon 30 (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "Incell",
       "sku": "SCR-INF-N40-ALL",
@@ -160,7 +160,7 @@
     {
       "id": "scr-inf-hot8-full",
       "name": "شاشة Infinix Hot 8 / Smart 4 / Smart 4 Plus / Tecno Spark 4 / Camon 12 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Infinix",
       "quality": "stc",
       "sku": "SCR-INF-H8-ALL",
@@ -175,7 +175,7 @@
     {
       "id": "scr-ite-a49-full",
       "name": "شاشة Itel A48 / A49 / Vision 1 / Vision 1 Plus / Vision 2 / Vision 2S (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Itel",
       "quality": "stc",
       "sku": "SCR-ITE-A49-ALL",
@@ -190,7 +190,7 @@
     {
       "id": "scr-sam-a12-full",
       "name": "شاشة Samsung A12 / A02s / A03s / M12 / F12 / A32 5G (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A12-ALL",
@@ -205,7 +205,7 @@
     {
       "id": "scr-sam-a03-full",
       "name": "شاشة Samsung A03 / A03 Core / A02 / M02 / M01s (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A03-ALL",
@@ -220,7 +220,7 @@
     {
       "id": "scr-sam-a04-full",
       "name": "شاشة Samsung A04 / A04e / A04s / A13 5G / M13 5G / F04 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A04-ALL",
@@ -235,7 +235,7 @@
     {
       "id": "scr-sam-a05-full",
       "name": "شاشة Samsung A05 / M05 / F05 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A05-ALL",
@@ -250,7 +250,7 @@
     {
       "id": "scr-sam-a05s-full",
       "name": "شاشة Samsung A05s / A14 4G / A14 5G / M14 4G (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A05S-ALL",
@@ -265,7 +265,7 @@
     {
       "id": "scr-sam-a06-full",
       "name": "شاشة Samsung A06 / M06 / F06 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A06-ALL",
@@ -280,7 +280,7 @@
     {
       "id": "scr-sam-a13-full",
       "name": "شاشة Samsung A13 4G / A23 4G / A23 5G / M13 4G / M23 / M33 / F23 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A13-ALL",
@@ -295,7 +295,7 @@
     {
       "id": "scr-sam-a10-full",
       "name": "شاشة Samsung A10 / M10 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A10-ALL",
@@ -310,7 +310,7 @@
     {
       "id": "scr-sam-a10s-full",
       "name": "شاشة Samsung A10s / M01s (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A10S-ALL",
@@ -325,7 +325,7 @@
     {
       "id": "scr-sam-a01-full",
       "name": "شاشة Samsung A01 / M01 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A01-ALL",
@@ -340,7 +340,7 @@
     {
       "id": "scr-sam-a01core-full",
       "name": "شاشة Samsung A01 Core / M01 Core (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A01C-ALL",
@@ -355,7 +355,7 @@
     {
       "id": "scr-sam-a11-full",
       "name": "شاشة Samsung A11 / M11 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A11-ALL",
@@ -370,7 +370,7 @@
     {
       "id": "scr-sam-a20s-full",
       "name": "شاشة Samsung A20s (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A20S-ALL",
@@ -385,7 +385,7 @@
     {
       "id": "scr-sam-a21s-full",
       "name": "شاشة Samsung A21s (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A21S-ALL",
@@ -400,7 +400,7 @@
     {
       "id": "scr-sam-a50-full",
       "name": "شاشة Samsung A20 / A30 / A50 / A30s / A50s (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A50-ALL",
@@ -415,7 +415,7 @@
     {
       "id": "scr-sam-a22-full",
       "name": "شاشة Samsung A22 4G / M22 / M32 4G / F22 (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A22-ALL",
@@ -430,7 +430,7 @@
     {
       "id": "scr-sam-a225g-full",
       "name": "شاشة Samsung A22 5G / F42 5G (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-A225G-ALL",
@@ -445,7 +445,7 @@
     {
       "id": "scr-sam-a31-full",
       "name": "شاشة Samsung A31 (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A31-ALL",
@@ -460,7 +460,7 @@
     {
       "id": "scr-sam-a32-full",
       "name": "شاشة Samsung A32 4G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A32-ALL",
@@ -475,7 +475,7 @@
     {
       "id": "scr-sam-a33-full",
       "name": "شاشة Samsung A33 5G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A33-ALL",
@@ -490,7 +490,7 @@
     {
       "id": "scr-sam-a34-full",
       "name": "شاشة Samsung A34 5G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A34-ALL",
@@ -505,7 +505,7 @@
     {
       "id": "scr-sam-a35-full",
       "name": "شاشة Samsung A35 5G / A55 5G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A55-ALL",
@@ -520,7 +520,7 @@
     {
       "id": "scr-sam-a51-full",
       "name": "شاشة Samsung A51 / M31s (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A51-ALL",
@@ -535,7 +535,7 @@
     {
       "id": "scr-sam-a52-full",
       "name": "شاشة Samsung A52 4G / A52 5G / A52s 5G / A53 5G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A52-ALL",
@@ -550,7 +550,7 @@
     {
       "id": "scr-sam-a54-full",
       "name": "شاشة Samsung A54 5G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A54-ALL",
@@ -565,7 +565,7 @@
     {
       "id": "scr-sam-a70-full",
       "name": "شاشة Samsung A70 / A70s (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A70-ALL",
@@ -580,7 +580,7 @@
     {
       "id": "scr-sam-a71-full",
       "name": "شاشة Samsung A71 4G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A71-ALL",
@@ -595,7 +595,7 @@
     {
       "id": "scr-sam-a72-full",
       "name": "شاشة Samsung A72 / A73 5G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A72-ALL",
@@ -610,7 +610,7 @@
     {
       "id": "scr-sam-a15-full",
       "name": "شاشة Samsung A15 4G / A15 5G / A24 4G / A25 5G / M34 5G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-A15-ALL",
@@ -625,7 +625,7 @@
     {
       "id": "scr-sam-m31-full",
       "name": "شاشة Samsung M21 / M30s / M31 / F41 (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "Incell",
       "sku": "SCR-SAM-M31-ALL",
@@ -640,7 +640,7 @@
     {
       "id": "scr-sam-j6p-full",
       "name": "شاشة Samsung J4 Plus / J6 Plus / J4 Core (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-J6P-ALL",
@@ -655,7 +655,7 @@
     {
       "id": "scr-sam-j7p-full",
       "name": "شاشة Samsung J7 Prime / J7 Prime 2 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Samsung",
       "quality": "stc",
       "sku": "SCR-SAM-J7P-ALL",
@@ -670,7 +670,7 @@
     {
       "id": "scr-xia-9a-full",
       "name": "شاشة Redmi 9A / 9C / 9i / 10A / Poco C3 / C31 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-9A-ALL",
@@ -685,7 +685,7 @@
     {
       "id": "scr-xia-r9-full",
       "name": "شاشة Redmi 9 / Note 9 / Redmi 9 Prime / Poco M2 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-R9-ALL",
@@ -700,7 +700,7 @@
     {
       "id": "scr-xia-n9s-full",
       "name": "شاشة Redmi Note 9S / Note 9 Pro / Note 9 Pro Max / Poco M2 Pro (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-N9S-ALL",
@@ -715,7 +715,7 @@
     {
       "id": "scr-xia-9t-full",
       "name": "شاشة Redmi 9T / Poco M3 / Redmi Note 9 4G (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-9T-ALL",
@@ -730,7 +730,7 @@
     {
       "id": "scr-xia-r10-full",
       "name": "شاشة Redmi 10 / Redmi 10 2022 / Redmi 10 Prime / Note 11 4G China (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-R10-ALL",
@@ -745,7 +745,7 @@
     {
       "id": "scr-xia-10c-full",
       "name": "شاشة Redmi 10C / Poco C40 / Redmi 10 Power (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-10C-ALL",
@@ -760,7 +760,7 @@
     {
       "id": "scr-xia-n10-full",
       "name": "شاشة Redmi Note 10 / Note 10S / Note 11 / Note 11S / Poco M4 Pro 4G / Poco M5s (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "Incell",
       "sku": "SCR-XIA-N10-ALL",
@@ -775,7 +775,7 @@
     {
       "id": "scr-xia-n10p-full",
       "name": "شاشة Redmi Note 10 Pro / Note 11 Pro 4G-5G / Note 12 Pro 4G / Poco X4 Pro 5G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "Incell",
       "sku": "SCR-XIA-N10P-ALL",
@@ -790,7 +790,7 @@
     {
       "id": "scr-xia-r12-full",
       "name": "شاشة Redmi 12 4G / Redmi 12 5G / Note 12R / Poco M6 Pro 5G (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-R12-ALL",
@@ -805,7 +805,7 @@
     {
       "id": "scr-xia-12c-full",
       "name": "شاشة Redmi 12C / Redmi 11A / Poco C55 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-12C-ALL",
@@ -820,7 +820,7 @@
     {
       "id": "scr-xia-13c-full",
       "name": "شاشة Redmi 13C / Redmi 13C 5G / Poco C65 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-13C-ALL",
@@ -835,7 +835,7 @@
     {
       "id": "scr-xia-r13-full",
       "name": "شاشة Redmi 13 4G / Poco M6 4G (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-R13-ALL",
@@ -850,7 +850,7 @@
     {
       "id": "scr-xia-14c-full",
       "name": "شاشة Redmi 14C / Poco C75 / Redmi A3 Pro (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-14C-ALL",
@@ -865,7 +865,7 @@
     {
       "id": "scr-xia-a1-full",
       "name": "شاشة Redmi A1 / A1+ / A2 / A2+ / Poco C50 / Poco C51 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-A1-ALL",
@@ -880,7 +880,7 @@
     {
       "id": "scr-xia-a3-full",
       "name": "شاشة Redmi A3 / Poco C61 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-A3-ALL",
@@ -895,7 +895,7 @@
     {
       "id": "scr-xia-n12-full",
       "name": "شاشة Redmi Note 12 4G / Note 12 5G / Poco X5 5G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "Incell",
       "sku": "SCR-XIA-N12-ALL",
@@ -910,7 +910,7 @@
     {
       "id": "scr-xia-n13-full",
       "name": "شاشة Redmi Note 13 4G / Note 13 5G / Note 13 Pro 4G / Poco M6 Pro 4G (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "Incell",
       "sku": "SCR-XIA-N13-ALL",
@@ -925,7 +925,7 @@
     {
       "id": "scr-xia-x3-full",
       "name": "شاشة Poco X3 / Poco X3 NFC / Poco X3 Pro / Mi 10T / Mi 10T Pro (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-X3-ALL",
@@ -940,7 +940,7 @@
     {
       "id": "scr-xia-r8-full",
       "name": "شاشة Redmi 8 / Redmi 8A / Redmi 8A Dual / Redmi 8A Pro (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-R8-ALL",
@@ -955,7 +955,7 @@
     {
       "id": "scr-xia-n7-full",
       "name": "شاشة Redmi Note 7 / Note 7S / Note 7 Pro (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-N7-ALL",
@@ -970,7 +970,7 @@
     {
       "id": "scr-xia-n8-full",
       "name": "شاشة Redmi Note 8 / Note 8 2021 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-N8-ALL",
@@ -985,7 +985,7 @@
     {
       "id": "scr-xia-n8p-full",
       "name": "شاشة Redmi Note 8 Pro (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Xiaomi",
       "quality": "stc",
       "sku": "SCR-XIA-N8P-ALL",
@@ -1000,7 +1000,7 @@
     {
       "id": "scr-opp-mec23-full",
       "name": "شاشة MECANICO AMP Incell (23 موديل OPPO / OnePlus / Realme Reno 4-8)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Oppo",
       "quality": "MECANICO AMP Incell",
       "sku": "MEC-AMP-23",
@@ -1015,7 +1015,7 @@
     {
       "id": "scr-opp-a15-full",
       "name": "شاشة Oppo A15 / A16 / A17 / Realme C11 / C12 / C15 / C20 / C21 / C21Y / C25 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Oppo",
       "quality": "stc",
       "sku": "SCR-OPP-A15-ALL",
@@ -1030,7 +1030,7 @@
     {
       "id": "scr-opp-a53-full",
       "name": "شاشة Oppo A53 / A54 / A55 / A32 / A33 / Realme C17 / 7i (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Oppo",
       "quality": "stc",
       "sku": "SCR-OPP-A53-ALL",
@@ -1045,7 +1045,7 @@
     {
       "id": "scr-rel-c33-full",
       "name": "شاشة Realme C30 / C31 / C33 / C51 / C53 / Note 50 / Oppo A57 2022 / A38 / A18 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Realme",
       "quality": "stc",
       "sku": "SCR-REL-C33-ALL",
@@ -1060,7 +1060,7 @@
     {
       "id": "scr-opp-a5-full",
       "name": "شاشة Oppo A5 2020 / A9 2020 / A31 2020 / Realme 5 / 5i / 5s / 6i / C3 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Oppo",
       "quality": "stc",
       "sku": "SCR-OPP-A5-ALL",
@@ -1075,7 +1075,7 @@
     {
       "id": "scr-opp-a3s-full",
       "name": "شاشة Oppo A3s / Oppo A5 / Realme 2 / Realme C1 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Oppo",
       "quality": "stc",
       "sku": "SCR-OPP-A3S-ALL",
@@ -1090,7 +1090,7 @@
     {
       "id": "scr-opp-a5s-full",
       "name": "شاشة Oppo A5s / A7 / A12 / A11k / Realme 3 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Oppo",
       "quality": "stc",
       "sku": "SCR-OPP-A5S-ALL",
@@ -1105,7 +1105,7 @@
     {
       "id": "scr-rel-c35-full",
       "name": "شاشة Realme C35 / Narzo 50A Prime / Realme 9i / Oppo A76 / A96 4G (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Realme",
       "quality": "stc",
       "sku": "SCR-REL-C35-ALL",
@@ -1120,7 +1120,7 @@
     {
       "id": "scr-rel-c55-full",
       "name": "شاشة Realme C55 / C67 4G / Oppo A58 4G / A79 5G (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Realme",
       "quality": "stc",
       "sku": "SCR-REL-C55-ALL",
@@ -1135,7 +1135,7 @@
     {
       "id": "scr-opp-a60-full",
       "name": "شاشة Oppo A60 / Realme C61 / Realme C63 / Note 60 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Oppo",
       "quality": "stc",
       "sku": "SCR-OPP-A60-ALL",
@@ -1150,7 +1150,7 @@
     {
       "id": "scr-hua-y6p-full",
       "name": "شاشة Huawei Y6p / Honor 9A / Enjoy 10e (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Huawei",
       "quality": "stc",
       "sku": "SCR-HUA-Y6P-ALL",
@@ -1165,7 +1165,7 @@
     {
       "id": "scr-hua-y7p-full",
       "name": "شاشة Huawei Y7p / P40 Lite E / Honor 9C / Honor Play 4T (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Huawei",
       "quality": "stc",
       "sku": "SCR-HUA-Y7P-ALL",
@@ -1180,7 +1180,7 @@
     {
       "id": "scr-hua-y9p-full",
       "name": "شاشة Huawei Y9 Prime 2019 / Y9s / P Smart Z / Honor 9X / Honor 9X Pro (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Huawei",
       "quality": "stc",
       "sku": "SCR-HUA-Y9P-ALL",
@@ -1195,7 +1195,7 @@
     {
       "id": "scr-hua-y7a-full",
       "name": "شاشة Huawei Y7a / P Smart 2021 / Honor 10X Lite (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Huawei",
       "quality": "stc",
       "sku": "SCR-HUA-Y7A-ALL",
@@ -1210,7 +1210,7 @@
     {
       "id": "scr-hua-n7i-full",
       "name": "شاشة Huawei Nova 7i / P40 Lite / Nova 6 SE (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Huawei",
       "quality": "stc",
       "sku": "SCR-HUA-N7I-ALL",
@@ -1225,7 +1225,7 @@
     {
       "id": "scr-hua-y619-full",
       "name": "شاشة Huawei Y6 2019 / Y6s / Y6 Prime 2019 / Honor 8A / Honor 8A Pro (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Huawei",
       "quality": "stc",
       "sku": "SCR-HUA-Y619-ALL",
@@ -1240,7 +1240,7 @@
     {
       "id": "scr-hua-y719-full",
       "name": "شاشة Huawei Y7 2019 / Y7 Prime 2019 / Y7 Pro 2019 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Huawei",
       "quality": "stc",
       "sku": "SCR-HUA-Y719-ALL",
@@ -1255,7 +1255,7 @@
     {
       "id": "scr-hon-x6-full",
       "name": "شاشة Honor X6 / X6s / X6a / X5 Plus / X8 5G / Huawei Nova Y61 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Honor",
       "quality": "stc",
       "sku": "SCR-HON-X6-ALL",
@@ -1270,7 +1270,7 @@
     {
       "id": "scr-hon-x7-full",
       "name": "شاشة Honor X7 / X7a / X7b / Huawei Nova Y70 / Nova Y71 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Honor",
       "quality": "stc",
       "sku": "SCR-HON-X7-ALL",
@@ -1285,7 +1285,7 @@
     {
       "id": "scr-hon-x8-full",
       "name": "شاشة Honor X8 / X9 / Huawei Nova 9 SE / Nova 10 SE / Nova 11i (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Honor",
       "quality": "stc",
       "sku": "SCR-HON-X8-ALL",
@@ -1300,7 +1300,7 @@
     {
       "id": "scr-hon-x8a-full",
       "name": "شاشة Honor X8a / X8b / Huawei Nova Y90 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Honor",
       "quality": "stc",
       "sku": "SCR-HON-X8A-ALL",
@@ -1315,7 +1315,7 @@
     {
       "id": "scr-hon-x6b-full",
       "name": "شاشة Honor X6b / Honor X5b / Honor X5b Plus (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Honor",
       "quality": "stc",
       "sku": "SCR-HON-X6B-ALL",
@@ -1330,7 +1330,7 @@
     {
       "id": "scr-viv-y11-full",
       "name": "شاشة Vivo Y11 / Y12 / Y15 / Y17 / Y12i / U10 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Vivo",
       "quality": "stc",
       "sku": "SCR-VIV-Y11-ALL",
@@ -1345,7 +1345,7 @@
     {
       "id": "scr-viv-y20-full",
       "name": "شاشة Vivo Y12s / Y20 / Y20s / Y20i / Y15s / Y15a / Y01 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Vivo",
       "quality": "stc",
       "sku": "SCR-VIV-Y20-ALL",
@@ -1360,7 +1360,7 @@
     {
       "id": "scr-viv-y21-full",
       "name": "شاشة Vivo Y16 / Y21 / Y21s / Y21T / Y22 / Y22s / Y33s / Y35 / Y02s (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Vivo",
       "quality": "stc",
       "sku": "SCR-VIV-Y21-ALL",
@@ -1375,7 +1375,7 @@
     {
       "id": "scr-viv-y02-full",
       "name": "شاشة Vivo Y02 / Y02A / Y02T (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Vivo",
       "quality": "stc",
       "sku": "SCR-VIV-Y02-ALL",
@@ -1390,7 +1390,7 @@
     {
       "id": "scr-viv-y17s-full",
       "name": "شاشة Vivo Y17s / Y27 4G / Y28 / Y36 / Y03 (stc)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Vivo",
       "quality": "stc",
       "sku": "SCR-VIV-Y17S-ALL",
@@ -1405,7 +1405,7 @@
     {
       "id": "scr-iph-x-full",
       "name": "شاشة iPhone X (Incell / OLED)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-X",
@@ -1420,7 +1420,7 @@
     {
       "id": "scr-iph-xs-full",
       "name": "شاشة iPhone XS (Incell / OLED)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-XS",
@@ -1435,7 +1435,7 @@
     {
       "id": "scr-iph-xsm-full",
       "name": "شاشة iPhone XS Max (Incell / OLED)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-XSM",
@@ -1450,7 +1450,7 @@
     {
       "id": "scr-iph-xr-full",
       "name": "شاشة iPhone XR (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-XR",
@@ -1465,7 +1465,7 @@
     {
       "id": "scr-iph-11-full",
       "name": "شاشة iPhone 11 (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-11",
@@ -1480,7 +1480,7 @@
     {
       "id": "scr-iph-11p-full",
       "name": "شاشة iPhone 11 Pro (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-11P",
@@ -1495,7 +1495,7 @@
     {
       "id": "scr-iph-11pm-full",
       "name": "شاشة iPhone 11 Pro Max (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-11PM",
@@ -1510,7 +1510,7 @@
     {
       "id": "scr-iph-12-full",
       "name": "شاشة iPhone 12 / iPhone 12 Pro (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-12",
@@ -1525,7 +1525,7 @@
     {
       "id": "scr-iph-12pm-full",
       "name": "شاشة iPhone 12 Pro Max (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-12PM",
@@ -1540,7 +1540,7 @@
     {
       "id": "scr-iph-13-full",
       "name": "شاشة iPhone 13 (Incell)",
-      "category": "شاشات",
+      "category": "شاشات جوالات",
       "brand": "Apple",
       "quality": "Incell",
       "sku": "SCR-IPH-13",
